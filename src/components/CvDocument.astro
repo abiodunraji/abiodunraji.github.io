@@ -51,7 +51,7 @@ const available = cv.cvAvailable ?? cv.available;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>{cv.fullName} — CV</title>
+    <title>{cv.brand} — CV</title>
     <style>
       /* Static IBM Plex, self-hosted (public/fonts/ibm-plex, SIL OFL). Google
          serves Plex Sans only as a variable font, and Chrome prints a variable
@@ -156,7 +156,7 @@ const available = cv.cvAvailable ?? cv.available;
     <div class="page">
       <header class="top">
         <div>
-          <h1 class="name">{cv.fullName} <span class="brand">({cv.brand})</span></h1>
+          <h1 class="name">{cv.brand}</h1>
           <p class="role">{cv.title}</p>
           {tagline && <p class="tagline">{tagline}</p>}
           {available && <p class="avail">{available}</p>}

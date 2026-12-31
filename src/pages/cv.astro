@@ -1,8 +1,8 @@
 ---
-// General print CV → rendered to /cv.pdf (see scripts/render-cv). The document
-// template lives in components/CvDocument.astro; this page just supplies the
-// general-purpose data. Role-tailored variants (e.g. /cv-python) reuse the same
-// component with different data.
+// The one CV on the site: rendered to /cv.pdf (see scripts/render-cv). The document
+// template lives in components/CvDocument.astro; this page supplies the data.
+// The Python variant is not published on this site (src/data/cv.python.json stays
+// in the repo because the CV bot reads it).
 import cv from "../data/cv.json";
 import projects from "../data/projects.json";
 import CvDocument from "../components/CvDocument.astro";

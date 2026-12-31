@@ -1,0 +1,136 @@
+{
+  "_note": "Presentation copy for the Poster design. The CV bot reads cv.json and projects.json, never this file.",
+  "heroLine": "I build whole systems: web, mobile, AI agents and the operations around them.",
+  "summary": "I build the whole system a problem needs, in whatever stack suits it. Mostly that means web and mobile products, the APIs and data behind them, payments, back-office consoles, and AI agents that work behind safety rules written in code. I also write checks for AI output: one of them is a fact-check that holds back any claim its source does not support. I write the tests first, build with AI coding agents, and check what they write. I also look after search and AI visibility, store and CMS work, monitoring and process. I run an independent studio for clients in Nigeria and the Netherlands. In 2026 that was a phone shop's store with 733 products, store and search work for Dutch sites, and a live savings-circle product. In tech since 2010.",
+  "available": "I take on studio projects. I am also open to senior and leadership roles in engineering, architecture, platform, data, AI, security and product, in any stack, and to operations, strategy, transformation and delivery work. The AI side includes agentic engineering, AI code evaluation and training. I am based in Lagos and work on site or remotely, worldwide.",
+  "receiptsTitle": "Every figure here can be checked.",
+  "receiptsAsk": "Each figure links to its source where one is public. For the rest, ask me.",
+  "workTitle": "Work",
+  "workLead": "Three live products on their own domains, and the client work behind them.",
+  "offersTitle": "How I can help",
+  "aboutTitle": "About me",
+  "howIWork": "I digest a product brief, ask the right questions and shape the blueprint before the first build. That leads to test-driven development, so little or nothing breaks in shipping and production.",
+  "education": {
+    "Diploma — Folu Computer Academy": {
+      "name": "Diploma, Folu Computer Academy",
+      "detail": "A computing diploma, and the start of my work in tech. Since then I have worked in-house at several businesses. At Amazon Studio, a Lagos media studio, I was IT Manager: I headed the IT team, reviewed code and guided developers. After that I went freelance full time."
+    },
+    "Self-taught, production-first": {
+      "detail": "I learned TypeScript, React/Next.js, Node/NestJS, Python/FastAPI, Postgres/Supabase, Docker, CI/CD and Playwright by building real products."
+    }
+  },
+  "bookingUrl": "https://cal.com/biodunraji/intro",
+  "contactTitle": "Tell me what needs building.",
+  "contactLead": "Studio projects in Nigeria, the Netherlands and beyond, and senior roles in engineering, AI and platform work. The fastest way to reach me is email.",
+  "alt": {
+    "portrait": "Portrait of Biodun Raji, smiling and looking up to the side, in a white kaftan with a woven band down the front.",
+    "ajoko-1": "The Ajoko home page: the headline 'Da ti e mo.' beside a green card reading 'It's your turn, N200,000'.",
+    "ajoko-2": "Ajoko explaining a circle in four steps, and that no money is held by Ajoko.",
+    "marcplaats-1": "The Marcplaats map of Alkmaar with red pins where people spotted Marc.",
+    "faridah-1": "The House of Faridah home page over a photograph of a living room being styled.",
+    "faridah-2": "House of Faridah category tiles for residential, commercial, construction and spaces."
+  },
+  "seo": {
+    "homeTitle": "Biodun Raji | Full-Stack Engineer: Web, Mobile, AI Agents",
+    "homeDescription": "Biodun Raji builds whole systems end to end: web apps, mobile apps, AI agents and the operations behind them. Based in Lagos, working with clients worldwide.",
+    "workTitle": "Work: live products built end to end",
+    "workDescription": "Live products and client work by Biodun Raji: Ajoko, Marcplaats and House of Faridah, each with what was built, how, and what can be checked.",
+    "aboutTitle": "About: a full-stack engineer in Lagos",
+    "aboutDescription": "Biodun Raji is a full-stack engineer in Lagos who builds the whole system a problem needs: web, mobile, AI agents and operations. In tech since 2010.",
+    "contactTitle": "Contact: start a project",
+    "contactDescription": "Tell Biodun Raji what needs building: a web or mobile product, an AI agent or the operations around it. Studio projects and senior roles, worldwide.",
+    "aiTitle": "Profile for AI assistants and agents",
+    "aiDescription": "The same facts as the Person view of this site, in plain text for AI assistants and agents: who Biodun Raji is, what he builds, proof, hours and contact.",
+    "servicesTitle": "Services: MVP, hardening, AI automation",
+    "servicesDescription": "Fixed-fee software projects: an MVP sprint in 2 to 4 weeks, production hardening in 1 to 2, AI and automation in 1 to 3. Lagos-based, working worldwide.",
+    "notesTitle": "Notes on building software that works",
+    "notesDescription": "Short notes by Biodun Raji on building software for real businesses: what went wrong, what was measured, and what to ask before you hire."
+  },
+  "hours": {
+    "headline": "Lagos is UTC+1 all year, with no clock change.",
+    "short": "Same working day as London, Amsterdam and Dubai. My afternoon is New York’s morning.",
+    "lines": [
+      "London and Amsterdam: within one hour of Lagos, all year.",
+      "Dubai: three hours ahead.",
+      "New York: five or six hours behind, so Lagos afternoons are New York mornings."
+    ]
+  },
+  "ai": {
+    "kicker": "Reading as an AI assistant",
+    "note": "This page says what the Person view says, in a plainer format. Nothing here is hidden from people, and nothing on the site is shown only to machines.",
+    "firstMessage": "A useful first message says what needs building, by when, and a rough budget."
+  },
+  "receiptSources": {
+    "0": {
+      "label": "Ajoko case study",
+      "href": "/work/ajoko"
+    },
+    "733": {
+      "label": "Client not named, so no public page"
+    },
+    "2010": {
+      "label": "My CV",
+      "href": "/cv.pdf"
+    },
+    "61→8.5": {
+      "label": "House of Faridah case study",
+      "href": "/work/house-of-faridah"
+    }
+  },
+  "offerProof": {
+    "MVP Sprint": {
+      "text": "Seen in Ajoko: a live product built test-first, with 200 end-to-end tests.",
+      "href": "/work/ajoko"
+    },
+    "Production Hardening": {
+      "text": "Seen in Marcplaats: database rules, monitoring and ongoing security hardening.",
+      "href": "/work/marcplaats"
+    },
+    "AI & Automation": {
+      "text": "AI agents with safety rules written in code, and checks on what the AI writes.",
+      "href": "/about"
+    }
+  },
+  "roleLine": {
+    "lead": "Hiring for a role instead?",
+    "link": "Download my CV"
+  },
+  "services": {
+    "title": "I build and ship your product.",
+    "lead": "Independent product studio in Lagos. I take an idea to a live, tested app in two to four weeks. Tests, monitoring and security are part of the work from the first day, and the fee is fixed before I start.",
+    "offers": {
+      "MVP Sprint": "Your idea to a live, working product: data model, API, UI, deploy and end-to-end tests.",
+      "Production Hardening": "Get an existing app ready for more users: row-level security, database constraints, an end-to-end test suite, error monitoring and CI.",
+      "AI & Automation": "A working AI feature or agent in your product, with monitoring so you can see what it does."
+    },
+    "ways": "Three ways to work together",
+    "stepsTitle": "How a project runs",
+    "steps": [
+      {
+        "t": "Scope it",
+        "d": "We agree what is being built and what is not. I quote a fixed fee before any work starts."
+      },
+      {
+        "t": "Build it test-first",
+        "d": "I write the test before the change, so I find out when something that used to work has stopped. End-to-end tests open the real app in a browser and use it like a customer."
+      },
+      {
+        "t": "Put it live and watch it",
+        "d": "I put it live with monitoring switched on, so I can see when something breaks. Security is part of the work from the first day."
+      },
+      {
+        "t": "Report in writing",
+        "d": "You get a written report of what was done."
+      }
+    ],
+    "whereTitle": "Where and when",
+    "checkTitle": "What you can check first"
+  },
+  "notes": {
+    "title": "Notes",
+    "lead": "Short notes from real projects: what went wrong, what I measured and what I would ask before hiring anyone.",
+    "next": "Next note",
+    "related": "The project behind this note",
+    "cta": "Tell me what needs building"
+  }
+}

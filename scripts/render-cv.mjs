@@ -22,7 +22,6 @@ if (!chromium) {
 
 // Optional args let one script render every variant:
 //   node scripts/render-cv.mjs                         → /cv        → public/cv.pdf
-//   node scripts/render-cv.mjs /cv-python cv-python.pdf → /cv-python → public/cv-python.pdf
 const route = process.argv[2] || '/cv';
 const outArg = process.argv[3] || 'cv.pdf';
 const out = outArg.startsWith('public/') ? outArg : `public/${outArg}`;

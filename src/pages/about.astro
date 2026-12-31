@@ -1,62 +1,81 @@
 ---
-import { existsSync } from "node:fs";
 import Base from "../layouts/Base.astro";
-import Monogram from "../components/Monogram.astro";
+import Diamond from "../components/Diamond.astro";
+import Arrow from "../components/Arrow.astro";
+import Band from "../components/Band.astro";
+import ContactBand from "../components/ContactBand.astro";
 import cv from "../data/cv.json";
+import site from "../data/site.json";
+import Portrait from "../components/Portrait.astro";
 
-const emailSet = !!cv.contact.email && !cv.contact.email.startsWith("TODO");
-const contactHref = emailSet ? `mailto:${cv.contact.email}` : "/contact";
-// Show the real headshot only when the file is actually present (checked at
-// build); otherwise fall back to the monogram — never a broken image.
-const hasPhoto = !!cv.photo && cv.photo.startsWith("/") && existsSync(`public${cv.photo}`);
 const linkedinSet = !!cv.contact.linkedin && !cv.contact.linkedin.startsWith("TODO");
+// The first sentence of the summary leads; the rest is read at body size.
+const [lead, ...rest] = site.summary.split(/(?<=\.)\s+/);
 ---
 
-<Base title="About" description={cv.summary.slice(0, 150)}>
-  <section class="mx-auto max-w-3xl px-6 pt-20 pb-10">
-    <div class="reveal flex items-center gap-5">
-      {hasPhoto ? (
-        <img
-          src={cv.photo}
-          alt={cv.brand}
-          width="88"
-          height="88"
-          class="h-[88px] w-[88px] rounded-full object-cover ring-1 ring-[var(--color-line)]"
-        />
-      ) : (
-        <Monogram size={88} />
-      )}
-      <div>
-        <h1 class="text-4xl font-bold sm:text-5xl">About</h1>
-        <p class="mt-1 text-[var(--color-muted)]">{cv.title} · {cv.location}</p>
+<Base tone="ground" title={site.seo.aboutTitle} description={site.seo.aboutDescription} pageKind="ProfilePage" crumbs={[{ name: "About", path: "/about" }]}>
+  <section class="stage stage-about grain relative overflow-x-clip bg-ground text-ink">
+    <div class="stage-floor wrap">
+      <h1 class="t-display enter enter-1 relative z-10">About</h1>
+      <p class="stage-line t-standfirst enter enter-2 relative z-10">
+        I'm {cv.fullName}, known as {cv.knownAs}. {cv.title}, {cv.location}.
+      </p>
+      <Portrait class="stage-portrait" sizes="(min-width: 1024px) min(742px, max(466px, 62vh)), min(calc(106vw - 42px), 60vh)" />
+    </div>
+    <!-- He stands behind the woven band of his own kaftan. The 6 px lip gives the cut one straight dark edge. -->
+    <div class="relative border-t-[6px] border-ink bg-ink"><Band color="#f2a27a" cell={4} /></div>
+  </section>
+
+  <section class="bg-paper">
+    <div class="wrap section-y grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <p class="t-lead max-w-[62ch]">{lead}</p>
+        <p class="t-body mt-6 max-w-[62ch]">{rest.join(" ")}</p>
+        <p class="t-body mt-6 max-w-[62ch] font-semibold">{site.howIWork}</p>
+        <p class="t-body mt-6 max-w-[62ch] text-ink-soft">{site.available}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/cv.pdf" class="btn btn-ink">Download CV <Arrow /></a>
+          <a href={cv.contact.github} class="btn btn-ghost">GitHub</a>
+          {linkedinSet && <a href={cv.contact.linkedin} class="btn btn-ghost">LinkedIn</a>}
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <h2 class="t-h3">Where it started</h2>
+        <ul class="mt-6 border-t-2 border-ink">
+          {
+            cv.education.map((e) => {
+              const shown = { ...e, ...(site.education?.[e.name] ?? {}) };
+              return (
+              <li class="flex gap-3 border-b border-ink/25 py-4">
+                <Diamond size={12} class="mt-[0.4em] text-band" />
+                <div>
+                  <p class="t-body font-bold">{shown.name}</p>
+                  <p class="t-small mt-1 text-ink-soft">{shown.detail}</p>
+                </div>
+              </li>
+              );
+            })
+          }
+        </ul>
       </div>
     </div>
-    <p class="reveal mt-8 text-lg leading-relaxed text-[var(--color-body)]" data-d="1">
-      I'm <strong>{cv.fullName}</strong> — known as {cv.knownAs}. {cv.summary}
-    </p>
-    <p class="reveal mt-6 text-lg leading-relaxed text-[var(--color-body)]" data-d="2">{cv.available}</p>
+  </section>
 
-    <div class="reveal mt-10 flex flex-wrap gap-3" data-d="3">
-      <a
-        href={contactHref}
-        class="rounded-full bg-[var(--color-accent)] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)]"
-      >
-        Get in touch
-      </a>
-      <a
-        href={cv.contact.github}
-        class="rounded-full border border-[var(--color-line)] px-5 py-2.5 text-sm font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]"
-      >
-        GitHub
-      </a>
-      {linkedinSet && (
-        <a
-          href={cv.contact.linkedin}
-          class="rounded-full border border-[var(--color-line)] px-5 py-2.5 text-sm font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]"
-        >
-          LinkedIn
-        </a>
-      )}
+  <section class="bg-paper-deep">
+    <div class="wrap section-y">
+      <h2 class="t-h2">What I work with</h2>
+      <dl class="mt-10 border-t-2 border-ink lg:mt-12">
+        {
+          cv.skills.map((g) => (
+            <div class="grid gap-1 border-b border-ink/25 py-5 md:grid-cols-12 md:gap-8">
+              <dt class="t-label text-band md:col-span-3">{g.group}</dt>
+              <dd class="t-body md:col-span-9">{g.items.map((it, i) => <><span class="whitespace-nowrap">{it}{i < g.items.length - 1 ? " ·" : ""}</span>{i < g.items.length - 1 ? " " : ""}</>)}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </section>
+
+  <ContactBand />
 </Base>

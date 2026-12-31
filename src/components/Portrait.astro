@@ -1,0 +1,36 @@
+---
+// The portrait: a standing cutout on the bare section colour. Both shoulders and both sleeves are whole; the only cut is
+// the foot, and the page makes it: the top edge of the dark band he stands behind. So the box must sit ON that edge.
+// One input, set by the page: --B, the width of his body from sleeve to sleeve (see THE STAGE in global.css).
+// Fixed points in the picture (1512 x 1890): sleeves x 62 to 1490, hair y 90, foot y 1610, which is the seam between two
+// motifs of the woven band and well above the elbow. The box is therefore 1428 x 1520 and the picture is:
+//   1512/1428 = 105.882% wide, moved left 62/1428 = 4.342% and up 90/1520 = 5.921%
+import { Image } from "astro:assets";
+import portrait from "../assets/portrait.webp";
+import site from "../data/site.json";
+interface Props { class?: string; sizes: string; priority?: boolean }
+const { class: cls = "", sizes, priority = false } = Astro.props;
+---
+
+<div class:list={["portrait", cls]}>
+  <Image
+    src={portrait}
+    alt={site.alt.portrait}
+    width={1512}
+    height={1890}
+    widths={[480, 760, 1100, 1512]}
+    sizes={sizes}
+    loading="eager"
+    fetchpriority={priority ? "high" : undefined}
+  />
+</div>
+
+<style>
+  .portrait { position: relative; flex: none; width: var(--B); aspect-ratio: 1428 / 1520; overflow: hidden; pointer-events: none; }
+  .portrait :global(img) { position: absolute; left: -4.342%; top: -5.921%; width: 105.882%; max-width: none; height: auto; }
+  /* He comes up from behind the band, once. */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes stand-up { from { opacity: 0; transform: translateY(5%); } to { opacity: 1; transform: none; } }
+    .portrait :global(img) { animation: stand-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both; }
+  }
+</style>

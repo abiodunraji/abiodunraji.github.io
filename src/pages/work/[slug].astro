@@ -1,0 +1,102 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import { caseEntity } from "../../lib/schema";
+import Diamond from "../../components/Diamond.astro";
+import Arrow from "../../components/Arrow.astro";
+import ContactBand from "../../components/ContactBand.astro";
+import { cases } from "../../lib/work";
+
+export function getStaticPaths() {
+  return cases.map((c, i) => ({
+    params: { slug: c.project.slug },
+    props: { c, next: cases[(i + 1) % cases.length] },
+  }));
+}
+
+const { c, next } = Astro.props;
+const { project, domain, screens } = c;
+// A long single word (Marcplaats) must still fit a 320px screen at display size: it takes a smaller floor, the same ceiling.
+const longWord = Math.max(...project.name.split(" ").map((w) => w.length)) > 8;
+---
+
+<Base
+  tone="ground"
+  title={`${project.name} case study`}
+  description={`${project.name} case study. ${project.tagline} What was built, and how.`}
+  crumbs={[{ name: "Work", path: "/work" }, { name: project.name, path: `/work/${project.slug}` }]}
+  mainEntity={caseEntity(Astro.site, project.slug)}
+>
+  <!-- ============ THE CASE HEADER ============ -->
+  <section class="grain relative bg-ground text-ink">
+    <div class="wrap relative pt-4 lg:pt-8">
+      <p class="t-label flex items-center gap-3">
+        <Diamond size={14} /> {project.role} · {project.year}
+      </p>
+      <h1 class:list={["t-display enter enter-1 mt-4 max-w-[12ch]", longWord && "[font-size:clamp(2.75rem,14vw,8.5rem)]"]}>{project.name}</h1>
+      <p class="t-standfirst enter enter-2 mt-6 max-w-[34ch]">{project.tagline}</p>
+      <p class="t-small mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 font-semibold">
+        <a href={project.url} class="btn btn-ink">Visit {domain} <Arrow dir="up-right" /></a>
+        {project.delivery && <span>{project.delivery}</span>}
+      </p>
+    </div>
+    <div class="relative z-10 mx-auto -mb-16 mt-12 max-w-[1120px] px-5 sm:px-8 lg:-mb-32 lg:mt-16">
+      <Image
+        src={screens[0].src}
+        alt={screens[0].alt}
+        width={1120}
+        height={700}
+        loading="eager"
+        class="block h-auto w-full rounded-[12px] border-[5px] border-paper bg-paper shadow-lift"
+      />
+    </div>
+  </section>
+
+  <!-- ============ WHAT WAS BUILT ============ -->
+  <section class="bg-paper" aria-labelledby="built-title">
+    <div class="wrap grid gap-10 pb-16 pt-28 lg:grid-cols-12 lg:gap-16 lg:pb-24 lg:pt-52">
+      <h2 id="built-title" class="t-h2 lg:col-span-4">What I built</h2>
+      <ul class="border-b border-ink/20 lg:col-span-8">
+        {
+          project.highlights.map((h) => (
+            <li class="flex gap-4 border-t border-ink/20 py-5">
+              <Diamond size={13} class="mt-[0.5em] text-band" />
+              <span class="t-lead font-normal">{h}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    {
+      screens[1] && (
+        <div class="mx-auto max-w-[1120px] px-5 pb-16 sm:px-8 lg:pb-24">
+          <Image
+            src={screens[1].src}
+            alt={screens[1].alt}
+            width={1120}
+            height={700}
+            class="block h-auto w-full rounded-[12px] border border-ink/15 shadow-lift"
+          />
+        </div>
+      )
+    }
+
+    <div class="wrap pb-16 lg:pb-24">
+      <p class="t-label text-band">Built with</p>
+      <p class="t-body mt-3 max-w-[60ch]">{project.stack.map((it, i) => <><span class="whitespace-nowrap">{it}{i < project.stack.length - 1 ? " ·" : ""}</span>{i < project.stack.length - 1 ? " " : ""}</>)}</p>
+    </div>
+  </section>
+
+  <!-- ============ NEXT CASE ============ -->
+  <section class="bg-paper-deep">
+    <a href={`/work/${next.project.slug}`} class="group wrap section-tight block">
+      <p class="t-label text-band">Next case</p>
+      <p class="t-title mt-4 decoration-4 underline-offset-[10px] group-hover:underline">
+        {next.project.name} <Arrow class="!h-[0.7em] !w-[0.7em]" stroke={2.6} />
+      </p>
+    </a>
+  </section>
+
+  <ContactBand />
+</Base>

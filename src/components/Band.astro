@@ -1,0 +1,18 @@
+---
+// The woven band as a section divider. `cell` is the size of one grid square in px.
+import { bandBackground } from "../lib/band";
+
+interface Props {
+  color?: string;
+  cell?: number;
+  class?: string;
+}
+const { color = "#7d4b3c", cell = 4, class: cls = "" } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  class:list={["w-full", cls]}
+  style={`height:${cell * 10}px;background-image:${bandBackground(color)};background-size:${cell * 10}px ${cell * 10}px;background-repeat:repeat-x;background-position:left center`}
+>
+</div>

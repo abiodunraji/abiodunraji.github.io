@@ -1,117 +1,270 @@
 ---
+import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
-import ProjectCard from "../components/ProjectCard.astro";
+import Rule from "../components/Rule.astro";
+import Diamond from "../components/Diamond.astro";
+import Arrow from "../components/Arrow.astro";
 import cv from "../data/cv.json";
-import projects from "../data/projects.json";
+import site from "../data/site.json";
+import Portrait from "../components/Portrait.astro";
+import { cases, unlisted } from "../lib/work";
 
-const featured = projects.filter((p) => p.featured);
 const emailSet = !!cv.contact.email && !cv.contact.email.startsWith("TODO");
 const contactHref = emailSet ? `mailto:${cv.contact.email}` : "/contact";
+
+// Lead sentence of the summary is set large; the rest follows at reading size.
+const [lead, second] = site.summary.split(/(?<=\.)\s+/);
+
+const hero = cases.map((c) => ({ ...c, shot: c.screens[0] }));
+
+// Where each figure can be checked (matched on the figure's text, so a change to the order in cv.json cannot mislabel one).
+const receiptSource = (value: string) => (site.receiptSources as Record<string, { label: string; href?: string }>)[value];
+const offerProof = (title: string) => (site.offerProof as Record<string, { text: string; href: string }>)[title];
 ---
 
-<Base>
-  {/* Hero */}
-  <section class="relative mx-auto max-w-5xl px-6 pt-20 sm:pt-28">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute -top-28 left-1/2 -z-10 h-[420px] w-[760px] -translate-x-1/2 rounded-full opacity-[0.08] blur-3xl"
-      style="background: radial-gradient(circle, var(--color-accent), transparent 70%)"
-    >
-    </div>
+<Base tone="ground" fullTitle={site.seo.homeTitle} description={site.seo.homeDescription}>
+  <!-- ============ THE STAGE ============ -->
+  <section class="stage stage-home grain relative overflow-x-clip bg-ground text-ink">
+    <div class="stage-floor wrap">
+      <p class="stage-label t-label enter enter-1 flex items-center gap-3">
+        <Diamond size={14} /> Available for projects · {cv.location}
+      </p>
 
-    <p class="reveal inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-white px-3 py-1 text-xs font-medium text-[var(--color-body)]">
-      <span class="pulse-dot h-2 w-2 rounded-full bg-emerald-500"></span>
-      Available for projects
-    </p>
+      <h1 class="t-hero relative z-10">
+        <span class="rise-line"><span style="--i:0">Biodun</span></span> <span class="rise-line"><span style="--i:1">Raji</span></span>
+        <span class="sr-only">: full-stack engineer for web, mobile and AI agents, based in Lagos.</span>
+      </h1>
 
-    <p class="reveal mt-6 text-sm font-medium uppercase tracking-[0.18em] text-[var(--color-muted)]" data-d="1">
-      {cv.title} · {cv.location}
-    </p>
-    <h1 class="reveal mt-3 text-5xl font-bold leading-[1.05] sm:text-7xl" data-d="1">{cv.brand}</h1>
-    <p class="reveal mt-6 max-w-2xl text-lg text-[var(--color-body)] sm:text-xl" data-d="2">{cv.tagline}</p>
-    {cv.studio?.pitch && (
-      <p class="reveal mt-4 max-w-2xl text-base text-[var(--color-muted)]" data-d="2">{cv.studio.pitch}</p>
-    )}
-
-    <div class="reveal mt-8 flex flex-wrap items-center gap-3" data-d="2">
-      <a
-        href={contactHref}
-        class="rounded-full bg-[var(--color-accent)] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)]"
-      >
-        {cv.studio?.ctaLabel ?? "Start a project"}
-      </a>
-      <a
-        href="/work"
-        class="rounded-full border border-[var(--color-line)] px-5 py-2.5 text-sm font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]"
-      >
-        View work
-      </a>
-      <a
-        href="/cv.pdf"
-        class="rounded-full px-5 py-2.5 text-sm font-medium text-[var(--color-accent)] transition-colors hover:text-[var(--color-accent-hover)]"
-      >
-        Download CV →
-      </a>
-    </div>
-
-    <p class="reveal mt-6 text-sm text-[var(--color-muted)]" data-d="3">{cv.available}</p>
-  </section>
-
-  {/* What I build for you */}
-  {cv.studio?.offers && (
-    <section class="mx-auto max-w-5xl px-6 mt-20 sm:mt-28">
-      <h2 class="reveal text-2xl font-bold">How I can help</h2>
-      <div class="reveal mt-8 grid gap-6 sm:grid-cols-3">
-        {cv.studio.offers.map((offer) => (
-          <div class="rounded-2xl border border-[var(--color-line)] bg-white p-6 shadow-card transition-[box-shadow,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--color-line-strong)] hover:shadow-card-hover">
-            <p class="text-xs font-semibold uppercase tracking-wide text-[var(--color-accent)]">{offer.timeline}</p>
-            <h3 class="mt-2 text-lg font-bold">{offer.title}</h3>
-            <p class="mt-2 text-sm text-[var(--color-body)]">{offer.desc}</p>
-          </div>
-        ))}
+      <p class="stage-line t-standfirst enter enter-3 relative z-10">{site.heroLine}</p>
+      <div class="stage-cta enter enter-3 relative z-10 flex flex-wrap items-center gap-3">
+        <a href={contactHref} class="btn btn-solid">Start a project <Arrow /></a>
+        <a href="/work" class="btn btn-ghost">See the work</a>
       </div>
-      <div class="reveal mt-8">
-        <a
-          href={contactHref}
-          class="rounded-full bg-[var(--color-accent)] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)]"
-        >
-          {cv.studio.ctaLabel ?? "Start a project"}
-        </a>
-      </div>
-    </section>
-  )}
 
-  {/* Featured work */}
-  <section class="mx-auto max-w-5xl px-6 mt-20 sm:mt-28">
-    <div class="reveal flex items-end justify-between border-b border-[var(--color-line)] pb-4">
-      <h2 class="text-2xl font-bold">Selected work</h2>
-      <a href="/work" class="text-sm text-[var(--color-accent)] hover:text-[var(--color-accent-hover)]">All projects →</a>
+      <Portrait priority class="stage-portrait" sizes="(min-width: 1024px) min(826px, max(508px, 72vh)), min(calc(106vw - 42px), 60vh)" />
     </div>
-    <div class="mt-8 grid gap-6 sm:grid-cols-2">
-      {featured.map((project) => (
-        <div class="reveal">
-          <ProjectCard project={project} />
-        </div>
-      ))}
+
+    <!-- The band he stands behind. It carries the live products: a snap shelf on small screens, three in a row under the name on wide ones. -->
+    <div class="on-ink relative bg-ink text-paper">
+      <div class="wrap lg:flex lg:items-end lg:justify-between">
+        <ul class="stage-cards rail" aria-label="Live products">
+          {
+            hero.map((c) => (
+              <li>
+                <a href={`/work/${c.project.slug}`} class="stage-card block" aria-label={`${c.project.name}: read the case`}>
+                  <span class="stage-shot block overflow-hidden rounded-[10px] border-[5px] border-paper bg-paper">
+                    <Image src={c.shot.src} alt="" width={660} height={412} class="block h-auto w-full" />
+                  </span>
+                  <span class="t-h4 mt-3 block">{c.project.name}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="t-h4 hidden items-center gap-3 pb-8 lg:flex"><Diamond size={16} class="text-ground" /> Since 2010</p>
+      </div>
     </div>
   </section>
 
-  {/* Skills */}
-  <section class="mx-auto max-w-5xl px-6 mt-20 sm:mt-28">
-    <h2 class="reveal text-2xl font-bold">What I work with</h2>
-    <div class="reveal mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+  <!-- ============ THE RECEIPTS ============ -->
+  <section class="bg-paper" aria-labelledby="receipts-title">
+    <div class="wrap pt-16 lg:pt-24">
+      <h2 id="receipts-title" class="t-h2 max-w-[18ch]">
+        {site.receiptsTitle}
+      </h2>
+      <dl class="mt-10 grid border-t-2 border-ink sm:grid-cols-2 lg:mt-12">
+        {
+          cv.receipts.map((r, i) => (
+            <div
+              class:list={[
+                "flex items-baseline gap-5 border-b border-ink/25 py-6 sm:gap-6 lg:py-8",
+                i % 2 === 1 && "sm:border-l sm:border-ink/25 sm:pl-8",
+              ]}
+            >
+              <dd class="t-figure order-1 shrink-0">
+                {r.value.includes("→") ? (
+                  <>
+                    {r.value.split("→")[0]}
+                    <span class="sr-only"> to </span>
+                    <Arrow class="mx-[0.1em] !h-[0.55em] !w-[0.55em] align-[0.04em]" stroke={3} />
+                    {r.value.split("→")[1]}
+                  </>
+                ) : (
+                  r.value
+                )}
+              </dd>
+              <dt class="order-2 min-w-0">
+                {r.unit && <span class="t-label block text-band">{r.unit}</span>}
+                <span class="t-small mt-1 block font-semibold text-ink-soft">{r.label}</span>
+                {r.value.includes("→") && (
+                  <span class="mt-3 block max-w-[22rem]" aria-hidden="true">
+                    <span class="bar-track block"><span class="bar-fill block w-full bg-ink"></span></span>
+                    <span class="bar-track mt-1.5 block"><span class="bar-fill bar-after block bg-band" style={`width:${(Number(r.value.split("→")[1]) / Number(r.value.split("→")[0])) * 100}%`}></span></span>
+                  </span>
+                )}
+                {receiptSource(r.value) && (
+                  <span class="t-micro mt-2 block font-semibold text-ink-soft">
+                    Source:{" "}
+                    {receiptSource(r.value)?.href ? (
+                      <a class="text-ink underline underline-offset-4" href={receiptSource(r.value)?.href}>{receiptSource(r.value)?.label}</a>
+                    ) : (
+                      receiptSource(r.value)?.label
+                    )}
+                  </span>
+                )}
+              </dt>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="t-small mt-10 font-semibold">{site.receiptsAsk}</p>
+    </div>
+    <Rule class="mt-12 lg:mt-16" />
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="bg-paper" aria-labelledby="work-title">
+    <div class="wrap section-y">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="work-title" class="t-display">{site.workTitle}</h2>
+        <p class="t-lead max-w-[34ch] text-ink-soft">{site.workLead}</p>
+      </div>
+
+      <div class="mt-12 space-y-16 lg:mt-16 lg:space-y-24">
+        {
+          cases.map((c, i) => (
+            <article class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              <a
+                href={`/work/${c.project.slug}`}
+                class:list={["group relative block lg:col-span-7", i % 2 === 1 && "lg:order-2"]}
+                aria-label={`${c.project.name}: read the case`}
+              >
+                <div
+                  aria-hidden="true"
+                  class:list={[
+                    "absolute inset-0 hidden rounded-[12px] bg-ground transition-transform duration-300 lg:block",
+                    i % 2 === 1 ? "translate-x-4 translate-y-4 group-hover:translate-x-5 group-hover:translate-y-5" : "-translate-x-4 translate-y-4 group-hover:-translate-x-5 group-hover:translate-y-5",
+                  ]}
+                />
+                <Image
+                  src={c.screens[0].src}
+                  alt={c.screens[0].alt}
+                  width={1100}
+                  height={688}
+                  class="relative z-10 block h-auto w-full rounded-[12px] border border-ink/15 bg-paper shadow-lift transition-transform duration-300 group-hover:-translate-y-1"
+                />
+              </a>
+              <div class:list={["lg:col-span-5", i % 2 === 1 && "lg:order-1"]}>
+                <p class="t-label flex items-center gap-3 text-band">
+                  <Diamond size={12} /> {c.project.role} · {c.project.year}
+                </p>
+                <h3 class="t-h3 mt-4">{c.project.name}</h3>
+                <p class="t-lead mt-4">{c.project.tagline}</p>
+                <ul class="t-small mt-6 space-y-3 text-ink-soft">
+                  {c.project.highlights.slice(0, 3).map((h) => (
+                    <li class="flex gap-3">
+                      <Diamond size={11} class="mt-[0.4em] text-band" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <a href={`/work/${c.project.slug}`} class="btn btn-ink">Read the case <Arrow /></a>
+                  <a href={c.project.url} class="hit t-small font-semibold underline decoration-2 underline-offset-[6px]">
+                    {c.domain} <Arrow dir="up-right" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
       {
-        cv.skills.map((group) => (
-          <div>
-            <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--color-muted)]">{group.group}</h3>
-            <ul class="mt-3 flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <li class="rounded-lg bg-white border border-[var(--color-line)] px-3 py-1.5 text-sm">{item}</li>
-              ))}
-            </ul>
-          </div>
-        ))
+        unlisted.length > 0 && (
+          <ul class="mt-16 border-t border-ink/20">
+            {unlisted.map((p) => (
+              <li class="flex flex-col gap-1 border-b border-ink/20 py-6 sm:flex-row sm:items-baseline sm:justify-between">
+                <p class="t-h4">{p.name}</p>
+                <p class="t-small max-w-[52ch] text-ink-soft sm:text-right">{p.tagline}</p>
+              </li>
+            ))}
+          </ul>
+        )
       }
+    </div>
+  </section>
+
+  <!-- ============ OFFERS ============ -->
+  {
+    cv.studio?.offers && (
+      <section class="bg-paper-deep" aria-labelledby="offers-title">
+        <div class="wrap section-y">
+          <h2 id="offers-title" class="t-h2">{site.offersTitle}</h2>
+          <ol class="mt-10 border-t-2 border-ink lg:mt-12">
+            {cv.studio.offers.map((o) => (
+              <li class="grid gap-2 border-b border-ink/25 py-6 md:grid-cols-12 md:items-baseline md:gap-8 lg:py-8">
+                <p class="t-label text-band md:col-span-2">{o.timeline}</p>
+                <h3 class="t-h3 md:col-span-4">{o.title}</h3>
+                <div class="md:col-span-6">
+                  <p class="t-body text-ink-soft">{site.services.offers?.[o.title] ?? o.desc}</p>
+                  {offerProof(o.title) && (
+                    <p class="t-small mt-2 font-semibold">
+                      <a class="underline underline-offset-4" href={offerProof(o.title).href}>{offerProof(o.title).text}</a>
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div class="mt-10 flex flex-wrap items-center gap-3">
+            <a href={contactHref} class="btn btn-ink">
+              {cv.studio.ctaLabel ?? "Start a project"} <Arrow />
+            </a>
+            <a href="/services" class="btn btn-ghost">How a project runs</a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- ============ THE PERSON ============ -->
+  <section class="bg-paper" aria-labelledby="about-title">
+    <div class="wrap section-y grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <p class="t-label text-band">{site.aboutTitle}</p>
+        <h2 id="about-title" class="t-h3 mt-4">{lead}</h2>
+        <p class="t-body mt-6 max-w-[60ch] text-ink-soft">{second} In tech since 2010.</p>
+        <p class="mt-8"><a href="/about" class="btn btn-ink">More about me <Arrow /></a></p>
+      </div>
+      <dl class="lg:col-span-5">
+        {
+          cv.skills.map((g) => (
+            <div class="grid gap-1 border-t border-ink/25 py-4 first:border-t-2 first:border-ink sm:grid-cols-[8.5rem_1fr] sm:gap-6 lg:grid-cols-1 lg:gap-1 xl:grid-cols-[8.5rem_1fr] xl:gap-6">
+              <dt class="t-label text-band">{g.group}</dt>
+              <dd class="t-small">{g.items.map((it, i) => <><span class="whitespace-nowrap">{it}{i < g.items.length - 1 ? " ·" : ""}</span>{i < g.items.length - 1 ? " " : ""}</>)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="grain on-ink relative overflow-hidden bg-ground text-ink" aria-labelledby="contact-title">
+    <div class="wrap section-y relative">
+      <h2 id="contact-title" class="t-display max-w-[14ch]">{site.contactTitle}</h2>
+      <p class="t-lead mt-8 max-w-[44ch]">{site.contactLead}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href={contactHref} class="btn btn-ink">Email me <Arrow /></a>
+        <a href={site.bookingUrl} class="btn btn-ghost">Book a call</a>
+        <a href="/services" class="btn btn-ghost">See services</a>
+      </div>
+      {emailSet && <p class="t-small mt-6 font-semibold">{cv.contact.email}</p>}
+      <p class="t-small mt-2 font-medium text-ink-soft">
+        {site.roleLine.lead} <a class="font-semibold text-ink underline underline-offset-4" href="/cv.pdf">{site.roleLine.link}</a>
+      </p>
+      <p class="t-small mt-2 max-w-[52ch] font-medium text-ink-soft">{site.hours.headline} {site.hours.short}</p>
     </div>
   </section>
 </Base>

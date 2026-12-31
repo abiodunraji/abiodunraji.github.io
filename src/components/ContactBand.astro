@@ -1,0 +1,26 @@
+---
+import cv from "../data/cv.json";
+import site from "../data/site.json";
+import Arrow from "./Arrow.astro";
+
+const emailSet = !!cv.contact.email && !cv.contact.email.startsWith("TODO");
+const contactHref = emailSet ? `mailto:${cv.contact.email}` : "/contact";
+// On the services page the second button must not point back at the page it is on.
+const onServices = Astro.url.pathname.replace(/\/$/, "") === "/services";
+---
+
+<section class="grain on-ink relative overflow-hidden bg-ground text-ink" aria-labelledby="contact-title">
+  <div class="wrap section-y relative">
+    <h2 id="contact-title" class="t-display max-w-[14ch]">{site.contactTitle}</h2>
+    <p class="t-lead mt-8 max-w-[44ch]">{site.contactLead}</p>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a href={contactHref} class="btn btn-ink">Email me <Arrow /></a>
+      <a href={site.bookingUrl} class="btn btn-ghost">Book a call</a>
+      {onServices ? <a href="/work" class="btn btn-ghost">See the work</a> : <a href="/services" class="btn btn-ghost">See services</a>}
+    </div>
+    {emailSet && <p class="t-small mt-6 font-semibold">{cv.contact.email}</p>}
+    <p class="t-small mt-2 font-medium text-ink-soft">
+      {site.roleLine.lead} <a class="font-semibold text-ink underline underline-offset-4" href="/cv.pdf">{site.roleLine.link}</a>
+    </p>
+  </div>
+</section>

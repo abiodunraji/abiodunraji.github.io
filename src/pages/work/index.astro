@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Diamond from "../../components/Diamond.astro";
+import ContactBand from "../../components/ContactBand.astro";
+import site from "../../data/site.json";
+import { cases, unlisted } from "../../lib/work";
+---
+
+<Base tone="ground" title={site.seo.workTitle} description={site.seo.workDescription} pageKind="CollectionPage" crumbs={[{ name: "Work", path: "/work" }]}>
+  <section class="grain relative bg-ground text-ink">
+    <div class="wrap relative pb-16 pt-4 lg:pb-24 lg:pt-8">
+      <h1 class="t-display enter enter-1">{site.workTitle}</h1>
+      <p class="t-standfirst enter enter-2 mt-8 max-w-[30ch]">{site.workLead}</p>
+    </div>
+  </section>
+
+  <section class="bg-paper">
+    <div class="wrap section-y">
+      <ul class="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-16">
+        {
+          cases.map((c) => (
+            <li>
+              <a href={`/work/${c.project.slug}`} class="group block">
+                <Image
+                  src={c.screens[0].src}
+                  alt={c.screens[0].alt}
+                  width={720}
+                  height={450}
+                  class="block h-auto w-full rounded-[12px] border border-ink/15 shadow-lift transition-transform duration-300 group-hover:-translate-y-1"
+                />
+                <p class="t-label mt-6 flex items-center gap-3 text-band">
+                  <Diamond size={12} /> {c.project.role} · {c.project.year}
+                </p>
+                <h2 class="t-h3 mt-4 decoration-2 underline-offset-[6px] group-hover:underline">{c.project.name}</h2>
+                <p class="t-small mt-3 text-ink-soft">{c.project.tagline}</p>
+                <p class="t-small mt-3 font-semibold">{c.domain}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      {
+        unlisted.length > 0 && (
+          <ul class="mt-16 border-t border-ink/20">
+            {unlisted.map((p) => (
+              <li class="flex flex-col gap-1 border-b border-ink/20 py-6 sm:flex-row sm:items-baseline sm:justify-between">
+                <p class="t-h4">{p.name}</p>
+                <p class="t-small max-w-[52ch] text-ink-soft sm:text-right">{p.tagline}</p>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+
+  <ContactBand />
+</Base>

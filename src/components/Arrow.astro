@@ -1,0 +1,28 @@
+---
+// Arrows are drawn, not typed: the display font has no arrow glyphs, so a typed one would come from
+// whatever font the visitor's system picks. Same stroke weight as the bold text, square ends like the diamond.
+interface Props {
+  dir?: "right" | "up-right";
+  class?: string;
+  /** Stroke width in the 16-unit drawing: 2 matches bold body text, more for a big figure. */
+  stroke?: number;
+}
+const { dir = "right", class: cls = "", stroke = 2 } = Astro.props;
+const path = dir === "right" ? "M2.5 8h11M9 3.5 13.5 8 9 12.5" : "M4.5 11.5l7-7M5.5 4.5h6v6";
+---
+
+<svg
+  aria-hidden="true"
+  focusable="false"
+  viewBox="0 0 16 16"
+  width="1em"
+  height="1em"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={stroke}
+  stroke-linecap="square"
+  stroke-linejoin="miter"
+  class:list={["inline-block shrink-0 align-[-0.125em]", cls]}
+>
+  <path d={path}></path>
+</svg>

@@ -1,0 +1,19 @@
+---
+// GitHub Pages serves this for any address that does not exist (old links included).
+import Base from "../layouts/Base.astro";
+import Arrow from "../components/Arrow.astro";
+---
+
+<Base tone="ground" title="Page not found" description="This page does not exist on Biodun Raji's site. Find the work, the services, the CV and contact details from here." noindex>
+  <section class="grain relative overflow-hidden bg-ground text-ink">
+    <div class="wrap relative pb-20 pt-4 lg:pb-28 lg:pt-8">
+      <h1 class="t-display enter enter-1">Not here</h1>
+      <p class="t-lead enter enter-2 mt-8 max-w-[46ch]">This page has moved or never existed. You can reach the work, the CV and my contact details from here.</p>
+      <div class="enter enter-3 mt-10 flex flex-wrap gap-3">
+        <a href="/work" class="btn btn-ink">See the work <Arrow /></a>
+        <a href="/cv.pdf" class="btn btn-ghost">Download CV</a>
+        <a href="/contact" class="btn btn-ghost">Contact</a>
+      </div>
+    </div>
+  </section>
+</Base>

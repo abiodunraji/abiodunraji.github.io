@@ -24,7 +24,7 @@ const machine = [
   title={site.seo.aiTitle}
   description={site.seo.aiDescription}
   pageKind="ProfilePage"
-  crumbs={[{ name: "AI view", path: "/ai" }]}
+  crumbs={[{ name: "AI view", path: "/ai/" }]}
 >
   <article class="bg-paper">
     <div class="wrap pb-6 pt-12 lg:pt-16">
@@ -73,7 +73,7 @@ const machine = [
                 </li>
               ))
             }
-            <li class="text-ink-soft">Details and how a project runs: <a class="underline underline-offset-4" href="/services">/services</a></li>
+            <li class="text-ink-soft">Details and how a project runs: <a class="underline underline-offset-4" href="/services/">/services</a></li>
           </ul>
         </section>
 
@@ -84,7 +84,7 @@ const machine = [
               <ul class="space-y-3">
                 {notes.map((n) => (
                   <li>
-                    <a class="font-bold underline underline-offset-4" href={`/notes/${n.slug}`}>{n.title}</a>
+                    <a class="font-bold underline underline-offset-4" href={`/notes/${n.slug}/`}>{n.title}</a>
                     <span class="text-ink-soft"> · {fmtDate(n.date)}</span>
                     <p class="max-w-[72ch]">{n.description}</p>
                   </li>

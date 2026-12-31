@@ -10,7 +10,7 @@ import Portrait from "../components/Portrait.astro";
 import { cases, unlisted } from "../lib/work";
 
 const emailSet = !!cv.contact.email && !cv.contact.email.startsWith("TODO");
-const contactHref = emailSet ? `mailto:${cv.contact.email}` : "/contact";
+const contactHref = emailSet ? `mailto:${cv.contact.email}` : "/contact/";
 
 // Lead sentence of the summary is set large; the rest follows at reading size.
 const [lead, second] = site.summary.split(/(?<=\.)\s+/);
@@ -38,7 +38,7 @@ const offerProof = (title: string) => (site.offerProof as Record<string, { text:
       <p class="stage-line t-standfirst enter enter-3 relative z-10">{site.heroLine}</p>
       <div class="stage-cta enter enter-3 relative z-10 flex flex-wrap items-center gap-3">
         <a href={contactHref} class="btn btn-solid">Start a project <Arrow /></a>
-        <a href="/work" class="btn btn-ghost">See the work</a>
+        <a href="/work/" class="btn btn-ghost">See the work</a>
       </div>
 
       <Portrait priority class="stage-portrait" sizes="(min-width: 1024px) min(826px, max(508px, 72vh)), min(calc(106vw - 42px), 60vh)" />
@@ -51,7 +51,7 @@ const offerProof = (title: string) => (site.offerProof as Record<string, { text:
           {
             hero.map((c) => (
               <li>
-                <a href={`/work/${c.project.slug}`} class="stage-card block" aria-label={`${c.project.name}: read the case`}>
+                <a href={`/work/${c.project.slug}/`} class="stage-card block" aria-label={`${c.project.name}: read the case`}>
                   <span class="stage-shot block overflow-hidden rounded-[10px] border-[5px] border-paper bg-paper">
                     <Image src={c.shot.src} alt="" width={660} height={412} class="block h-auto w-full" />
                   </span>
@@ -135,7 +135,7 @@ const offerProof = (title: string) => (site.offerProof as Record<string, { text:
           cases.map((c, i) => (
             <article class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <a
-                href={`/work/${c.project.slug}`}
+                href={`/work/${c.project.slug}/`}
                 class:list={["group relative block lg:col-span-7", i % 2 === 1 && "lg:order-2"]}
                 aria-label={`${c.project.name}: read the case`}
               >
@@ -169,7 +169,7 @@ const offerProof = (title: string) => (site.offerProof as Record<string, { text:
                   ))}
                 </ul>
                 <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <a href={`/work/${c.project.slug}`} class="btn btn-ink">Read the case <Arrow /></a>
+                  <a href={`/work/${c.project.slug}/`} class="btn btn-ink">Read the case <Arrow /></a>
                   <a href={c.project.url} class="hit t-small font-semibold underline decoration-2 underline-offset-[6px]">
                     {c.domain} <Arrow dir="up-right" />
                   </a>
@@ -221,7 +221,7 @@ const offerProof = (title: string) => (site.offerProof as Record<string, { text:
             <a href={contactHref} class="btn btn-ink">
               {cv.studio.ctaLabel ?? "Start a project"} <Arrow />
             </a>
-            <a href="/services" class="btn btn-ghost">How a project runs</a>
+            <a href="/services/" class="btn btn-ghost">How a project runs</a>
           </div>
         </div>
       </section>
@@ -235,7 +235,7 @@ const offerProof = (title: string) => (site.offerProof as Record<string, { text:
         <p class="t-label text-band">{site.aboutTitle}</p>
         <h2 id="about-title" class="t-h3 mt-4">{lead}</h2>
         <p class="t-body mt-6 max-w-[60ch] text-ink-soft">{second} In tech since 2010.</p>
-        <p class="mt-8"><a href="/about" class="btn btn-ink">More about me <Arrow /></a></p>
+        <p class="mt-8"><a href="/about/" class="btn btn-ink">More about me <Arrow /></a></p>
       </div>
       <dl class="lg:col-span-5">
         {
@@ -258,7 +258,7 @@ const offerProof = (title: string) => (site.offerProof as Record<string, { text:
       <div class="mt-8 flex flex-wrap items-center gap-3">
         <a href={contactHref} class="btn btn-ink">Email me <Arrow /></a>
         <a href={site.bookingUrl} class="btn btn-ghost">Book a call</a>
-        <a href="/services" class="btn btn-ghost">See services</a>
+        <a href="/services/" class="btn btn-ghost">See services</a>
       </div>
       {emailSet && <p class="t-small mt-6 font-semibold">{cv.contact.email}</p>}
       <p class="t-small mt-2 font-medium text-ink-soft">

@@ -27,7 +27,7 @@ export const work = cases.map((c) => ({
   slug: c.project.slug,
   name: c.project.name,
   url: c.project.url as string,
-  casePath: `/work/${c.project.slug}`,
+  casePath: `/work/${c.project.slug}/`,
   tagline: c.project.tagline,
   role: c.project.role,
   year: c.project.year,

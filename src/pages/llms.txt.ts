@@ -26,7 +26,7 @@ export const GET: APIRoute = ({ site: siteUrl }) => {
     ...unnamedWork.map((w) => `- ${w.name}: ${w.tagline} The client is not named publicly.`),
     "",
     ...(notes.length
-      ? ["## Notes", ...notes.map((n) => `- [${n.title}](${root}/notes/${n.slug}): ${n.description}`), ""]
+      ? ["## Notes", ...notes.map((n) => `- [${n.title}](${root}/notes/${n.slug}/): ${n.description}`), ""]
       : []),
     "## Figures that can be checked",
     ...receipts.map((r) => `- ${r.value}${r.unit ? " " + r.unit : ""}: ${r.label}`),
@@ -45,12 +45,12 @@ export const GET: APIRoute = ({ site: siteUrl }) => {
     "",
     "## Pages",
     `- [Home](${root}/)`,
-    `- [Work](${root}/work)`,
-    `- [Services](${root}/services)`,
-    ...(notes.length ? [`- [Notes](${root}/notes)`] : []),
-    `- [About](${root}/about)`,
-    `- [Contact](${root}/contact)`,
-    `- [AI view: this profile as a plain page](${root}/ai)`,
+    `- [Work](${root}/work/)`,
+    `- [Services](${root}/services/)`,
+    ...(notes.length ? [`- [Notes](${root}/notes/)`] : []),
+    `- [About](${root}/about/)`,
+    `- [Contact](${root}/contact/)`,
+    `- [AI view: this profile as a plain page](${root}/ai/)`,
     `- [Structured profile, schema.org JSON-LD](${root}/profile.json)`,
     `- [CV (PDF)](${root}/cv.pdf)`,
     "",

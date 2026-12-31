@@ -63,7 +63,7 @@
   "receiptSources": {
     "0": {
       "label": "Ajoko case study",
-      "href": "/work/ajoko"
+      "href": "/work/ajoko/"
     },
     "733": {
       "label": "Client not named, so no public page"
@@ -74,21 +74,21 @@
     },
     "61→8.5": {
       "label": "House of Faridah case study",
-      "href": "/work/house-of-faridah"
+      "href": "/work/house-of-faridah/"
     }
   },
   "offerProof": {
     "MVP Sprint": {
       "text": "Seen in Ajoko: a live product built test-first, with 200 end-to-end tests.",
-      "href": "/work/ajoko"
+      "href": "/work/ajoko/"
     },
     "Production Hardening": {
       "text": "Seen in Marcplaats: database rules, monitoring and ongoing security hardening.",
-      "href": "/work/marcplaats"
+      "href": "/work/marcplaats/"
     },
     "AI & Automation": {
       "text": "AI agents with safety rules written in code, and checks on what the AI writes.",
-      "href": "/about"
+      "href": "/about/"
     }
   },
   "roleLine": {

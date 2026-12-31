@@ -1,0 +1,23 @@
+---
+// One stepped diamond from the kaftan band, as an inline glyph that takes the text colour.
+import { DIAMOND } from "../lib/band";
+
+interface Props {
+  size?: number; // height in px; width follows (5 x 7 cells)
+  class?: string;
+}
+const { size = 14, class: cls = "" } = Astro.props;
+const width = Math.round((size * 5) / 7);
+---
+
+<svg
+  aria-hidden="true"
+  viewBox="0 0 5 7"
+  width={width}
+  height={size}
+  fill="currentColor"
+  shape-rendering="crispEdges"
+  class:list={["inline-block shrink-0", cls]}
+>
+  {DIAMOND.map(([c, r]) => <rect x={c} y={r} width="1" height="1" />)}
+</svg>

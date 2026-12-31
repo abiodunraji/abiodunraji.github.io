@@ -1,72 +1,368 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
 
-/* Design tokens — Tailwind v4 @theme. A confident, restrained palette:
-   near-black ink, warm white, one indigo accent used sparingly. */
+/* The AI view is set in a mono on purpose: it is the plain, machine-readable sheet. IBM Plex Mono is
+   already shipped for the CV, has the naira sign and arrows, and only downloads on the page that uses it. */
+@font-face { font-family: "IBM Plex Mono"; src: url("/fonts/ibm-plex/IBMPlexMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/fonts/ibm-plex/IBMPlexMono-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/fonts/ibm-plex/IBMPlexMono-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+/* THE POSTER. Every token below is derived, not picked.
+   - ground:  the wall behind the portrait, after white-balancing the photo against
+              his white kaftan (it read 232,237,242: a blue cast; corrected to neutral).
+              It holds the GROUND job. Ink on it is >9:1.
+   - ink:     the warm near-black of the hair and shadow in the same photo.
+   - paper:   the kaftan white, warmed a touch so it sits with the ground.
+   - band:    the brown of the woven band on the kaftan, deepened a little for print.
+   Layout idea: a stage (the name and the face), a proof strip (receipts), then bands. */
 @theme {
-  --color-ink: #0b1020;
-  --color-body: #1f2937;
-  --color-muted: #6b7280;
-  --color-line: #e7e7e4;
-  --color-line-strong: #d6d6cf; /* hover edges — a touch darker than --color-line */
-  --color-paper: #fbfbf9;
-  --color-accent: #4338ca;
-  --color-accent-hover: #3730a3;
+  --color-ground: #f2a27a;
+  --color-ground-deep: #e08a60;
+  --color-ink: #1d120c;
+  --color-ink-soft: #4a3a31;
+  --color-paper: #fff6ec;
+  --color-paper-deep: #f6e6d4;
+  --color-band: #7d4b3c;
+  --color-rule: #e3cdb8;
 
-  /* Flat-plus depth: hairline border + a barely-there layered shadow. The
-     single biggest "this looks pro" lever — cool-tinted, never pure black. */
-  --shadow-card: 0 1px 2px rgba(11, 16, 32, 0.04), 0 2px 8px rgba(11, 16, 32, 0.04);
-  --shadow-card-hover: 0 2px 6px rgba(11, 16, 32, 0.05), 0 8px 24px rgba(11, 16, 32, 0.09);
+  /* One family. Bricolage Grotesque has a real optical-size axis: the browser sets it from the font
+     size, so the big words get tight, sharp forms and the small words get sturdier, looser ones. */
+  --font-sans: "Bricolage Grotesque Variable", "Helvetica Neue", Arial, ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* One radius family: chip 6, button/input 8, card 12. Pills only for the main action. */
+  --radius-chip: 6px;
+  --radius-btn: 8px;
+  --radius-card: 12px;
+
+  --shadow-lift: 0 1px 2px rgba(29, 18, 12, 0.08), 0 14px 34px rgba(29, 18, 12, 0.2);
+}
+
+/* ============================================================================================
+   TYPE: nine roles and nothing else. A page never sets its own size; it picks a role.
+   Why each number:
+   - Sizes are fluid (clamp) between a phone and a wide desktop, so the steps keep their ratio.
+   - Tracking tightens as the size grows (a big word needs less air between letters) and opens up
+     for small capitals. The optical-size axis already tightens the big forms, so the values are modest.
+   - Word spacing is set per role. Bricolage's space is only 0.20em wide at the big sizes, and
+     negative tracking is taken off every space as well, so tight headings used to run their words
+     together (a gap near 0.16em). Each role adds back exactly enough to land near 0.23em, which
+     is what a comfortable word gap measures at that weight.
+   - Line height falls as the size rises: 1.6 for reading, 1.0 for headings, 0.88 for the name.
+   Roles, in order of size: hero, display, title, h2, h3, h4/standfirst, lead, body, small, micro, label.
+   ============================================================================================ */
+@utility t-hero {
+  /* a column of two lines: flex items do not collapse margins, so the lines sit exactly one line-height apart */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-weight: 800;
+  font-size: clamp(3.6rem, 24vw, 9rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  word-spacing: 0.07em;
+  @media (min-width: 64rem) {
+    font-size: clamp(7rem, 13vw, 12rem);
+  }
+}
+@utility t-display {
+  font-weight: 800;
+  font-size: clamp(3.25rem, 1rem + 11.5vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  word-spacing: 0.07em;
+}
+@utility t-title {
+  font-weight: 800;
+  font-size: clamp(2.5rem, 1.6rem + 3.8vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  word-spacing: 0.065em;
+}
+@utility t-h2 {
+  font-weight: 800;
+  font-size: clamp(2.125rem, 1.55rem + 2.4vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  word-spacing: 0.06em;
+}
+@utility t-h3 {
+  font-weight: 750;
+  font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  word-spacing: 0.04em;
+}
+@utility t-h4 {
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  word-spacing: 0.035em;
+}
+@utility t-standfirst {
+  font-weight: 600;
+  font-size: clamp(1.375rem, 1.1rem + 1.1vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  word-spacing: 0.025em;
+  text-wrap: balance;
+}
+@utility t-wordmark {
+  font-weight: 800;
+  font-size: clamp(1.0625rem, 0.9rem + 0.7vw, 1.1875rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  word-spacing: 0.03em;
+}
+@utility t-figure {
+  font-weight: 800;
+  font-size: clamp(2.75rem, 1.4rem + 5vw, 5.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  word-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+@utility t-lead {
+  font-weight: 500;
+  font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  word-spacing: 0.012em;
+  text-wrap: pretty;
+}
+@utility t-body {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+@utility t-small {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  word-spacing: -0.02em;
+  text-wrap: pretty;
+}
+@utility t-micro {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+@utility t-label {
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ============================================================================================
+   SPACE: one 4px grid, and each gap has one job.
+     section          64 px phone, 96 px desktop   (the air between bands)
+     tight band       48 / 64                      (a secondary strip: next case, where and when)
+     title to content 40 / 48                      (mt-10 lg:mt-12)
+     label to heading 16                           (mt-4)
+     heading to lead  24                           (mt-6); after a display or title headline 32 (mt-8), because the descenders need the room
+     lead to buttons  32                           (mt-8)
+     list row         24 / 32 padding              (py-6 lg:py-8)
+     card grid gap    32 / 48                      (gap-8 lg:gap-12)
+     two-column gap   40 / 64                      (gap-10 lg:gap-16)
+   One content width: 1280 px, with a 20 px (phone) and 32 px gutter. Reading text stops at 66ch.
+   ============================================================================================ */
+@utility wrap {
+  margin-inline: auto;
+  max-width: 1280px;
+  padding-inline: 1.25rem;
+  @media (min-width: 40rem) {
+    padding-inline: 2rem;
+  }
+}
+@utility section-y {
+  padding-block: 4rem;
+  @media (min-width: 64rem) {
+    padding-block: 6rem;
+  }
+}
+@utility section-tight {
+  padding-block: 3rem;
+  @media (min-width: 64rem) {
+    padding-block: 4rem;
+  }
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   background: var(--color-paper);
-  color: var(--color-body);
+  color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+::selection { background: var(--color-ground); color: var(--color-ink); }
 
-h1, h2, h3 {
-  font-family: var(--font-display);
-  color: var(--color-ink);
-  letter-spacing: -0.02em;
+.tnum { font-variant-numeric: tabular-nums; }
+h1, h2, h3, h4 { text-wrap: balance; }
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: var(--radius-chip);
+}
+.on-ink :where(a, button):focus-visible { outline-color: var(--color-paper); }
+
+/* ---------- the woven band (from the kaftan) ---------- */
+.band-rule { display: block; width: 100%; color: var(--color-band); }
+
+/* ---------- buttons ---------- */
+@layer components {
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.25rem; font-weight: 650; font-size: 0.9375rem; line-height: 1; letter-spacing: 0.005em; white-space: nowrap;
+  border: 2px solid var(--color-ink); border-radius: 999px;
+  transition: background-color 0.18s, color 0.18s, transform 0.18s;
+}
+.btn-solid { background: var(--color-paper); color: var(--color-ink); }
+.btn-solid:hover { background: var(--color-ink); color: var(--color-paper); }
+.btn-ghost { background: transparent; color: var(--color-ink); }
+.btn-ghost:hover { background: var(--color-ink); color: var(--color-paper); }
+.btn-ink { background: var(--color-ink); color: var(--color-paper); }
+.btn-ink:hover { background: transparent; color: var(--color-ink); }
+.btn:active { transform: translateY(1px); }
 }
 
-/* Keyboard focus that's visible to keyboard users, invisible to mouse users. */
-:where(a, button, input, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-
-/* Scroll-reveal — progressive enhancement. The hidden initial state is
-   gated under `.js` (added by an inline head script), so without JS all
-   content is visible by default. Disabled under prefers-reduced-motion. */
+/* ---------- the entrance: once, short, CSS only, visible at rest ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .js .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition:
-      opacity 0.7s cubic-bezier(0.2, 0.6, 0.2, 1),
-      transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
+  @keyframes rise { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
+  .enter { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .enter-1 { animation-delay: 0.05s; }
+  .enter-2 { animation-delay: 0.18s; }
+  .enter-3 { animation-delay: 0.32s; }
+}
+
+/* ---------- THE STAGE: the words, and him standing behind the dark band ----------
+   One number drives it: --B, the width of his body from sleeve to sleeve (Portrait.astro does the rest).
+   Phone and tablet: words, buttons, then him, as wide as the column but never taller than the buttons can share the screen with.
+   Wide: he takes the right half and stands on the band; everything else is measured from what he leaves:
+     --col  the page column, --L the left column (name, line, buttons, products), 32 px clear of his sleeve.
+     "Biodun" is 2.835 times as wide as its type size, so --L / 2.835 makes the name exactly as wide as the row of products.
+   Sizes follow the screen's height too, so the buttons and his whole head are on the first screen.
+   cqw, not vw: vw counts the scroll bar and would push the columns out of line. */
+.stage { container-type: inline-size; }
+.stage-floor { --g: 1.25rem; --B: min(100cqw - 2 * var(--g), 56svh); position: relative; display: flex; flex-direction: column; }
+@media (min-width: 40rem) { .stage-floor { --g: 2rem; } }
+.stage-label { margin-top: 0.75rem; }
+.stage-line { margin-top: clamp(1.25rem, 4cqw, 2rem); }
+.stage-cta { margin-top: 1.5rem; }
+.stage-portrait { margin: 1.75rem 0 0 auto; }
+@media (max-width: 24rem) { .stage-cta .btn { padding-inline: 1.0625rem; } .stage-label { letter-spacing: 0.035em; } } /* one row each at 360 */
+.stage-home h1 { margin: 0.875rem 0 0 -0.035em; font-size: min(29.5cqw, max(16svh, 4.5rem)); }
+.stage-about h1 { margin-top: 1rem; }
+.stage-cards { --g: 1.25rem; margin-inline: calc(-1 * var(--g)); padding: 2rem var(--g); scroll-padding-inline: var(--g); }
+@media (min-width: 40rem) { .stage-cards { --g: 2rem; } }
+
+@media (min-width: 64rem) {
+  .stage-floor, .stage-cards {
+    --col: calc(min(100cqw, 1280px) - 4rem);
+    --B: min(max(480px, 68svh), var(--col) / 2 + max(0px, (100cqw - 1280px) / 4), 780px);
+    --L: calc(var(--col) - min(var(--B), 608px) - 2rem);
   }
-  .js .reveal[data-d="1"] { transition-delay: 0.08s; }
-  .js .reveal[data-d="2"] { transition-delay: 0.16s; }
-  .js .reveal[data-d="3"] { transition-delay: 0.24s; }
-  .js .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-  }
-  .pulse-dot { animation: pulse 2.4s ease-in-out infinite; }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
+  .stage-about .stage-floor { --B: min(max(440px, 58svh), var(--col) / 2, 700px); }
+  .stage-floor { min-height: calc(var(--B) * 1520 / 1428 + 4px); }
+  .stage .stage-floor .stage-portrait { position: absolute; bottom: 0; margin: 0; right: calc(2rem - max(0px, var(--B) - 608px)); }
+
+  .stage-label { margin-top: clamp(0.5rem, 2.2svh, 1.75rem); }
+  .stage-home h1 { margin-top: min(1.8svh, 1.25rem); font-size: min(var(--L) / 3.1, 22.6svh); }
+  .stage-home .stage-line { margin-top: auto; padding-top: 1rem; max-width: min(var(--L), 19em); font-size: clamp(1.5rem, min(2.1cqw, 3.35svh), 1.9375rem); }
+  .stage-home .stage-cta { margin: min(3svh, 2rem) 0 2rem; }
+
+  .stage-about h1 { margin-top: auto; }
+  .stage-about .stage-line { margin: 1.75rem 0 auto; max-width: min(var(--L), 16em); }
+
+  .stage .stage-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: var(--L); margin-inline: 0; padding: 1.5rem 0 2rem; overflow: visible; }
+}
+@media (min-width: 75rem) {
+  .stage-home h1 { font-size: min(var(--L) / 2.835, 22.6svh); }
+  .stage-home .stage-cta { margin-bottom: clamp(1.5rem, 5.4svh, 3.5rem); }
+}
+@media (min-width: 64rem) { .stage-card .t-h4 { font-size: clamp(1rem, 1.25cqw, 1.125rem); } } /* the longest name stays on one line */
+.stage-shot img { aspect-ratio: 1.6; object-fit: cover; object-position: top; }
+@media (hover: hover) and (pointer: fine) {
+  .stage-shot { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .stage-card:hover .stage-shot { transform: translateY(-6px); }
+  .stage-card:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+}
+
+/* Rail (the shelf on small screens): native snap, cut card guaranteed by fractional widths. */
+.rail { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { flex: 0 0 min(72vw, 330px); scroll-snap-align: start; }
+
+/* Grain: a whisper of tooth on the ground so a soft portrait sits in it. */
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.07; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Reading layout for the notes. No typography plugin: just the few elements a note uses.
+   18 px on a 1.65 line at 66 characters is the comfortable reading measure; a heading earns its air
+   (2.4em above, 0.5em below) so a section starts clearly and the list that follows still belongs to it. */
+@layer components {
+  .note-body { max-width: 66ch; font-size: 1.125rem; line-height: 1.65; color: var(--color-ink); text-wrap: pretty; }
+  .note-body > * + * { margin-top: 1.2em; }
+  .note-body h2 { @apply t-h3; margin-top: 2em; }
+  .note-body h2 + * { margin-top: 1rem; }
+  .note-body ul, .note-body ol { padding-left: 1.3em; }
+  .note-body ul { list-style: none; padding-left: 0; }
+  .note-body ul > li { position: relative; padding-left: 1.5em; }
+  .note-body ul > li::before { content: ""; position: absolute; left: 0.15em; top: 0.62em; width: 0.5em; height: 0.5em; background: var(--color-band); transform: rotate(45deg); }
+  .note-body ol { list-style: decimal; }
+  .note-body ol > li::marker { font-weight: 700; color: var(--color-band); font-variant-numeric: tabular-nums; }
+  .note-body li + li { margin-top: 0.6em; }
+  .note-body a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .note-body strong { font-weight: 700; }
+}
+
+/* ---------- round 4 motion: CSS only, no script, content visible at rest ---------- */
+/* A. The big hero names rise out of their own line, once. Without animation the text simply sits there. */
+/* the 0.08em on the right gives back what the tight tracking takes, or the last letter is sliced */
+.rise-line { display: block; overflow: hidden; padding: 0.1em 0.08em 0.16em 0; margin: -0.1em -0.08em -0.16em 0; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise-up { from { transform: translateY(108%); } to { transform: none; } }
+  .rise-line > span { display: block; animation: rise-up 0.62s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 80ms + 0.05s); }
+}
+
+/* B, C and E. Written as separate properties on purpose: the CSS minifier would merge them into one shorthand with view() inside, which current Chrome rejects. Follow the scroll where the browser supports it (every current engine does); elsewhere the rule and the bar are simply drawn. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes rule-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .rule-draw { transform-origin: left; animation-name: rule-draw; animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% entry 140px; }
+    @keyframes bar-shrink { from { width: 100%; } }
+    .bar-after { animation-name: bar-shrink; animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 15% cover 38%; }
+    @keyframes band-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    .band-draw { animation-name: band-draw; animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% entry 160px; }
   }
 }
+.bar-track { height: 10px; border-radius: 3px; background: rgb(29 18 12 / 0.14); }
+.bar-fill { display: block; height: 100%; border-radius: 3px; }
+
+/* D. Moving between pages, including Person and AI, is a short crossfade. Browsers without support just load the page. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.2s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* round 4 audit: hit areas. The visible link keeps its size; the touchable area reaches about 44px (WCAG 2.5.8 asks for 24px). */
+.hit { position: relative; }
+.hit::after { content: ""; position: absolute; inset: -11px -5px; }

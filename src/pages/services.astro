@@ -1,0 +1,120 @@
+---
+// The studio door: what a client can hire, how a project runs, and what they can check first.
+// Every claim here is one the CV and the case pages already make; nothing new is promised.
+import Base from "../layouts/Base.astro";
+import Diamond from "../components/Diamond.astro";
+import Arrow from "../components/Arrow.astro";
+import ContactBand from "../components/ContactBand.astro";
+import cv from "../data/cv.json";
+import site from "../data/site.json";
+import { cases } from "../lib/work";
+
+const emailSet = !!cv.contact.email && !cv.contact.email.startsWith("TODO");
+const contactHref = emailSet ? `mailto:${cv.contact.email}` : "/contact";
+const offers = cv.studio?.offers ?? [];
+const proof = (title: string) => (site.offerProof as Record<string, { text: string; href: string }>)[title];
+---
+
+<Base
+  tone="ground"
+  title={site.seo.servicesTitle}
+  description={site.seo.servicesDescription}
+  crumbs={[{ name: "Services", path: "/services" }]}
+>
+  <!-- ============ THE PITCH ============ -->
+  <section class="grain relative overflow-hidden bg-ground text-ink">
+    <div class="wrap relative pb-16 pt-4 lg:pb-24 lg:pt-8">
+      <p class="t-label enter enter-1 flex items-center gap-3">
+        <Diamond size={14} /> Studio projects · Lagos, working worldwide
+      </p>
+      <h1 class="t-display enter enter-2 mt-4 max-w-[15ch]">{site.services.title}</h1>
+      <p class="t-lead enter enter-3 mt-8 max-w-[52ch]">{site.services.lead ?? cv.studio?.pitch}</p>
+      <div class="enter enter-3 mt-8 flex flex-wrap items-center gap-3">
+        <a href={contactHref} class="btn btn-ink">{cv.studio?.ctaLabel ?? "Start a project"} <Arrow /></a>
+        <a href="/work" class="btn btn-ghost">See the work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE THREE OFFERS ============ -->
+  <section class="bg-paper" aria-labelledby="ways-title">
+    <div class="wrap section-y">
+      <h2 id="ways-title" class="t-h2">{site.services.ways}</h2>
+      <ol class="mt-10 border-t-2 border-ink lg:mt-12">
+        {
+          offers.map((o) => (
+            <li class="grid gap-3 border-b border-ink/25 py-6 md:grid-cols-12 md:items-baseline md:gap-8 lg:py-8">
+              <p class="t-label text-band md:col-span-2">{o.timeline}</p>
+              <h3 class="t-h3 md:col-span-4">{o.title}</h3>
+              <div class="md:col-span-6">
+                <p class="t-lead">{site.services.offers?.[o.title] ?? o.desc}</p>
+                {proof(o.title) && (
+                  <p class="t-small mt-3 font-semibold">
+                    <a class="underline underline-offset-4" href={proof(o.title).href}>{proof(o.title).text}</a>
+                  </p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ HOW A PROJECT RUNS ============ -->
+  <section class="bg-paper-deep" aria-labelledby="steps-title">
+    <div class="wrap section-y">
+      <h2 id="steps-title" class="t-h2">{site.services.stepsTitle}</h2>
+      <ol class="mt-10 border-t-2 border-ink lg:mt-12">
+        {
+          site.services.steps.map((s, i) => (
+            <li class="grid gap-2 border-b border-ink/25 py-6 md:grid-cols-12 md:items-baseline md:gap-8 lg:py-8">
+              <p class="t-h2 tnum text-band md:col-span-2" aria-hidden="true">{i + 1}</p>
+              <h3 class="t-h3 md:col-span-4">{s.t}</h3>
+              <p class="t-body text-ink-soft md:col-span-6">{s.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ WHAT TO CHECK FIRST ============ -->
+  <section class="bg-paper" aria-labelledby="check-title">
+    <div class="wrap section-y grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <h2 id="check-title" class="t-h2">{site.services.checkTitle}</h2>
+        <p class="t-body mt-6 max-w-[38ch] text-ink-soft">Three live products on their own domains. Open them, click around, then read how each was built.</p>
+      </div>
+      <ul class="lg:col-span-7">
+        {
+          cases.map((c) => (
+            <li class="border-t border-ink/25 first:border-t-2 first:border-ink">
+              <a href={`/work/${c.project.slug}`} class="group grid gap-1 py-6 sm:grid-cols-[12rem_1fr] sm:items-baseline sm:gap-8">
+                <span class="t-h4 decoration-2 underline-offset-[6px] group-hover:underline">{c.project.name}</span>
+                <span class="t-small text-ink-soft">{c.project.tagline}</span>
+              </a>
+            </li>
+          ))
+        }
+        <li class="border-t border-ink/25"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ WHERE AND WHEN ============ -->
+  <section class="bg-paper-deep" aria-labelledby="where-title">
+    <div class="wrap section-tight grid gap-8 lg:grid-cols-12 lg:gap-16">
+      <h2 id="where-title" class="t-h2 lg:col-span-5">{site.services.whereTitle}</h2>
+      <div class="lg:col-span-7">
+        <p class="t-lead font-semibold">{site.hours.headline}</p>
+        <ul class="t-body mt-4 space-y-2 text-ink-soft">
+          {site.hours.lines.map((l) => <li class="flex gap-3"><Diamond size={12} class="mt-[0.5em] text-band" /> {l}</li>)}
+        </ul>
+        <p class="t-body mt-4 text-ink-soft">On-site or remote, worldwide.</p>
+      </div>
+    </div>
+  </section>
+
+  <ContactBand />
+</Base>

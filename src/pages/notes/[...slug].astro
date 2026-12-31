@@ -1,0 +1,119 @@
+---
+// /notes (the list) and /notes/<slug> (one note), from one route. With no published notes this
+// returns no paths at all, so there is no empty page and no dead link.
+import Base from "../../layouts/Base.astro";
+import Diamond from "../../components/Diamond.astro";
+import Arrow from "../../components/Arrow.astro";
+import ContactBand from "../../components/ContactBand.astro";
+import site from "../../data/site.json";
+import { notes, fmtDate } from "../../lib/notes";
+import { cases } from "../../lib/work";
+import { articleEntity } from "../../lib/schema";
+
+export function getStaticPaths() {
+  if (!notes.length) return [];
+  return [
+    { params: { slug: undefined }, props: { note: undefined } },
+    ...notes.map((n, i) => ({ params: { slug: n.slug }, props: { note: n, next: notes[(i + 1) % notes.length] } })),
+  ];
+}
+
+const { note, next } = Astro.props;
+const related = note?.related ? cases.find((c) => c.project.slug === note.related) : undefined;
+const url = note ? new URL(`/notes/${note.slug}/`, Astro.site).toString() : "";
+---
+
+{
+  note ? (
+    <Base
+      tone="ground"
+      title={note.title}
+      description={note.description}
+      crumbs={[{ name: "Notes", path: "/notes" }, { name: note.title, path: `/notes/${note.slug}` }]}
+      mainEntity={articleEntity(Astro.site, { title: note.title, description: note.description, date: note.date, url })}
+    >
+      <section class="grain relative bg-ground text-ink">
+        <div class="wrap relative pb-16 pt-4 lg:pb-24 lg:pt-8">
+          <p class="t-label flex flex-wrap items-center gap-x-3 gap-y-1">
+            <Diamond size={14} /> Note · {fmtDate(note.date)} · {note.minutes} min read
+            {note.draft && <span class="rounded-[6px] bg-ink px-2 py-1 text-paper">Draft, not published</span>}
+          </p>
+          <h1 class="t-title enter enter-1 mt-4 max-w-[20ch]">{note.title}</h1>
+          <p class="t-lead enter enter-2 mt-6 max-w-[48ch]">{note.description}</p>
+        </div>
+      </section>
+
+      <article class="bg-paper">
+        <div class="wrap section-y grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="note-body lg:col-span-8">
+            <note.Content />
+          </div>
+          <aside class="lg:col-span-4">
+            <div class="lg:sticky lg:top-8">
+              <p class="t-label text-band">Written by</p>
+              <p class="t-h4 mt-2">Biodun Raji</p>
+              <p class="t-small mt-2 text-ink-soft">Full-stack engineer in Lagos. In tech since 2010.</p>
+              {related && (
+                <>
+                  <p class="t-label mt-8 text-band">{site.notes.related}</p>
+                  <a href={`/work/${related.project.slug}`} class="t-body mt-2 block border-t-2 border-ink pt-3 font-semibold underline-offset-4 hover:underline">
+                    {related.project.name}: {related.project.tagline}
+                  </a>
+                </>
+              )}
+              <a href="/contact" class="btn btn-ink mt-8">{site.notes.cta} <Arrow /></a>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      {next && next.slug !== note.slug && (
+        <section class="bg-paper-deep">
+          <div class="wrap section-tight">
+            <p class="t-label text-band">{site.notes.next}</p>
+            <a href={`/notes/${next.slug}`} class="t-h3 mt-4 block max-w-[24ch] underline-offset-[6px] hover:underline">{next.title}</a>
+          </div>
+        </section>
+      )}
+      <ContactBand />
+    </Base>
+  ) : (
+    <Base
+      tone="ground"
+      title={site.seo.notesTitle}
+      description={site.seo.notesDescription}
+      pageKind="CollectionPage"
+      crumbs={[{ name: "Notes", path: "/notes" }]}
+    >
+      <section class="grain relative bg-ground text-ink">
+        <div class="wrap relative pb-16 pt-4 lg:pb-24 lg:pt-8">
+          <h1 class="t-display enter enter-1">{site.notes.title}</h1>
+          <p class="t-lead enter enter-2 mt-8 max-w-[44ch]">{site.notes.lead}</p>
+        </div>
+      </section>
+      <section class="bg-paper">
+        <div class="wrap section-y">
+          <ul class="border-t-2 border-ink">
+            {
+              notes.map((n) => (
+                <li class="border-b border-ink/25">
+                  <a href={`/notes/${n.slug}`} class="group grid gap-2 py-6 md:grid-cols-12 md:items-baseline md:gap-8 lg:py-8">
+                    <p class="t-label tnum text-band md:col-span-3">
+                      {fmtDate(n.date)} · {n.minutes} min
+                      {n.draft && <span class="ml-2 rounded-[6px] bg-ink px-2 py-0.5 text-paper">Draft</span>}
+                    </p>
+                    <div class="md:col-span-9">
+                      <h2 class="t-h3 decoration-2 underline-offset-[6px] group-hover:underline">{n.title}</h2>
+                      <p class="t-body mt-2 max-w-[60ch] text-ink-soft">{n.description}</p>
+                    </div>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+      <ContactBand />
+    </Base>
+  )
+}

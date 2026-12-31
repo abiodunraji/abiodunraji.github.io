@@ -1,37 +1,37 @@
 ---
 import Base from "../layouts/Base.astro";
+import Diamond from "../components/Diamond.astro";
 import cv from "../data/cv.json";
+import site from "../data/site.json";
 
 const links = [
   { label: "Email", value: cv.contact.email, href: `mailto:${cv.contact.email}` },
+  { label: "Book a call", value: site.bookingUrl.replace("https://", ""), href: site.bookingUrl },
   { label: "GitHub", value: cv.contact.github.replace("https://", ""), href: cv.contact.github },
-  { label: "LinkedIn", value: cv.contact.linkedin, href: cv.contact.linkedin },
+  { label: "LinkedIn", value: cv.contact.linkedin?.replace("https://www.", "").replace(/\/$/, ""), href: cv.contact.linkedin },
 ].filter((l) => l.value && !l.value.startsWith("TODO"));
-
-const emailSet = !!cv.contact.email && !cv.contact.email.startsWith("TODO");
 ---
 
-<Base title="Contact" description="Get in touch with Biodun Raji.">
-  <section class="mx-auto max-w-3xl px-6 pt-20 pb-10">
-    <h1 class="text-4xl font-bold sm:text-5xl">Let's talk</h1>
-    <p class="mt-6 text-lg text-[var(--color-body)]">
-      Building something ambitious, or hiring for a team that ships?{" "}
-      {emailSet ? "The fastest way to reach me is email." : "Reach me on GitHub for now — a direct email address is on the way."}
-    </p>
+<Base tone="ground" title={site.seo.contactTitle} description={site.seo.contactDescription} pageKind="ContactPage" crumbs={[{ name: "Contact", path: "/contact" }]}>
+  <section class="grain relative overflow-hidden bg-ground text-ink">
+    <div class="wrap relative pb-16 pt-4 lg:pb-24 lg:pt-8">
+      <h1 class="t-display enter enter-1">Let's talk</h1>
+      <p class="t-lead enter enter-2 mt-8 max-w-[46ch]">{site.contactLead}</p>
 
-    <dl class="mt-10 divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
-      {
-        links.map((l) => (
-          <div class="flex items-center justify-between py-4">
-            <dt class="text-sm uppercase tracking-wide text-[var(--color-muted)]">{l.label}</dt>
-            <dd>
-              <a class="font-medium text-[var(--color-ink)] hover:text-[var(--color-accent)]" href={l.href}>
-                {l.value}
+      <ul class="enter enter-3 mt-10 border-t-2 border-ink lg:mt-12">
+        {
+          links.map((l) => (
+            <li class="border-b border-ink/30">
+              <a href={l.href} class="group flex flex-col gap-1 py-6 sm:flex-row sm:items-baseline sm:justify-between">
+                <span class="t-label flex items-center gap-3">
+                  <Diamond size={12} /> {l.label}
+                </span>
+                <span class="t-h4 decoration-2 underline-offset-[6px] [overflow-wrap:anywhere] group-hover:underline sm:t-h3">{l.value}</span>
               </a>
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </section>
 </Base>

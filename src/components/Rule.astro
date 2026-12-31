@@ -1,0 +1,15 @@
+---
+// A plain double rule: one heavy line over one hairline. It does the divider's job
+// and leaves the woven band for two places: the footer, where it signs the page, and About, where he stands behind it.
+interface Props {
+  class?: string;
+}
+const { class: cls = "" } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  class:list={["rule-draw w-full text-ink", cls]}
+  style="height:7px;background:linear-gradient(currentColor,currentColor) top/100% 2px no-repeat,linear-gradient(currentColor,currentColor) bottom/100% 1px no-repeat"
+>
+</div>

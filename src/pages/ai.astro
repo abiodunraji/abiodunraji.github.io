@@ -1,0 +1,183 @@
+---
+// The AI view: the same facts as the Person view, set as a plain, structured sheet.
+// It is a real page with its own URL (no scripts, no user-agent switching), so people, search
+// engines and AI assistants all see exactly the same thing.
+import Base from "../layouts/Base.astro";
+import site from "../data/site.json";
+import { identity, contact, hours, work, unnamedWork, offers, receipts, skills, base } from "../lib/facts";
+import { notes, fmtDate } from "../lib/notes";
+
+const root = base(Astro.site);
+const built = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Lagos" });
+
+const machine = [
+  { href: "/llms.txt", label: "/llms.txt", what: "Markdown summary of the whole site." },
+  { href: "/profile.json", label: "/profile.json", what: "The same profile as schema.org JSON-LD: Person, ProfessionalService, WebSite." },
+  { href: "/cv.pdf", label: "/cv.pdf", what: "One-page CV with the same figures." },
+  { href: "/sitemap-index.xml", label: "/sitemap-index.xml", what: "Every page." },
+];
+---
+
+<Base
+  tone="paper"
+  mode="ai"
+  title={site.seo.aiTitle}
+  description={site.seo.aiDescription}
+  pageKind="ProfilePage"
+  crumbs={[{ name: "AI view", path: "/ai" }]}
+>
+  <article class="bg-paper">
+    <div class="wrap pb-6 pt-12 lg:pt-16">
+      <p class="t-label text-band">{site.ai.kicker}</p>
+      <h1 class="t-title mt-4">{identity.brand}</h1>
+      <p class="t-body mt-6 font-mono">
+        {identity.role} · {identity.place} · {hours.label} · shipping software since 2010
+      </p>
+      <p class="t-body mt-4 max-w-[68ch] text-ink-soft">{site.ai.note}</p>
+      <p class="t-small mt-4 font-semibold text-ink-soft">
+        <a class="underline underline-offset-4 hover:text-ink" href="/">Switch to the Person view</a> · Built {built}
+      </p>
+    </div>
+
+    <div class="wrap t-small pb-20 font-mono [overflow-wrap:anywhere]">
+      <div class="max-w-[1100px] border-t-2 border-ink">
+        <section class="grid gap-3 border-b border-ink/25 py-6 md:grid-cols-[11rem_1fr] md:gap-10" aria-labelledby="ai-identity">
+          <h2 id="ai-identity" class="t-label text-band">Identity</h2>
+          <ul class="space-y-1">
+            <li>Name: {identity.brand}</li>
+            <li>Also written: {identity.fullName}</li>
+            <li>Role: {identity.role}</li>
+            <li>Based in: {identity.place} ({hours.label})</li>
+            <li>Site: {root}/</li>
+          </ul>
+        </section>
+
+        <section class="grid gap-3 border-b border-ink/25 py-6 md:grid-cols-[11rem_1fr] md:gap-10" aria-labelledby="ai-summary">
+          <h2 id="ai-summary" class="t-label text-band">Summary</h2>
+          <p class="max-w-[72ch]">{identity.summary}</p>
+        </section>
+
+        <section class="grid gap-3 border-b border-ink/25 py-6 md:grid-cols-[11rem_1fr] md:gap-10" aria-labelledby="ai-available">
+          <h2 id="ai-available" class="t-label text-band">Available for</h2>
+          <p class="max-w-[72ch]">{identity.available}</p>
+        </section>
+
+        <section class="grid gap-3 border-b border-ink/25 py-6 md:grid-cols-[11rem_1fr] md:gap-10" aria-labelledby="ai-services">
+          <h2 id="ai-services" class="t-label text-band">Services</h2>
+          <ul class="space-y-4">
+            {
+              offers.map((o) => (
+                <li>
+                  <p class="font-bold">{o.title} <span class="font-normal text-ink-soft">({o.timeline})</span></p>
+                  <p class="max-w-[72ch]">{o.desc}</p>
+                </li>
+              ))
+            }
+            <li class="text-ink-soft">Details and how a project runs: <a class="underline underline-offset-4" href="/services">/services</a></li>
+          </ul>
+        </section>
+
+        {
+          notes.length > 0 && (
+            <section class="grid gap-3 border-b border-ink/25 py-6 md:grid-cols-[11rem_1fr] md:gap-10" aria-labelledby="ai-notes">
+              <h2 id="ai-notes" class="t-label text-band">Notes</h2>
+              <ul class="space-y-3">
+                {notes.map((n) => (
+                  <li>
+                    <a class="font-bold underline underline-offset-4" href={`/notes/${n.slug}`}>{n.title}</a>
+                    <span class="text-ink-soft"> · {fmtDate(n.date)}</span>
+                    <p class="max-w-[72ch]">{n.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <section class="grid gap-3 border-b border-ink/25 py-6 md:grid-cols-[11rem_1fr] md:gap-10" aria-labelledby="ai-work">
+          <h2 id="ai-work" class="t-label text-band">Work</h2>
+          <ul class="space-y-7">
+            {
+              work.map((w) => (
+                <li>
+                  <p class="font-bold">
+                    <a class="underline underline-offset-4" href={w.url}>{w.name}</a> <span class="font-normal text-ink-soft">{w.role} · {w.year}</span>
+                  </p>
+                  <p class="max-w-[72ch]">{w.tagline}</p>
+                  <ul class="mt-2 max-w-[72ch] list-disc space-y-1 pl-5 marker:text-band">
+                    {w.highlights.map((h) => <li>{h}</li>)}
+                  </ul>
+                  <p class="mt-2 text-ink-soft">Built with: {w.stack.join(", ")}</p>
+                  <p class="mt-1"><a class="underline underline-offset-4" href={w.casePath}>Case study on this site</a></p>
+                </li>
+              ))
+            }
+            {
+              unnamedWork.map((w) => (
+                <li>
+                  <p class="font-bold">{w.name} <span class="font-normal text-ink-soft">{w.role} · {w.year}</span></p>
+                  <p class="max-w-[72ch]">{w.tagline}</p>
+                  <p class="mt-1 text-ink-soft">The client is not named publicly.</p>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="grid gap-3 border-b border-ink/25 py-6 md:grid-cols-[11rem_1fr] md:gap-10" aria-labelledby="ai-proof">
+          <h2 id="ai-proof" class="t-label text-band">Figures that can be checked</h2>
+          <div>
+            <ul class="space-y-1">
+              {receipts.map((r) => <li>{r.value}{r.unit ? ` ${r.unit}` : ""}: {r.label}</li>)}
+            </ul>
+            <p class="mt-3 text-ink-soft">{site.receiptsAsk}</p>
+          </div>
+        </section>
+
+        <section class="grid gap-3 border-b border-ink/25 py-6 md:grid-cols-[11rem_1fr] md:gap-10" aria-labelledby="ai-skills">
+          <h2 id="ai-skills" class="t-label text-band">Skills</h2>
+          <ul class="space-y-2">
+            {skills.map((g) => <li><span class="font-bold">{g.group}:</span> {g.items.join(", ")}</li>)}
+          </ul>
+        </section>
+
+        <section class="grid gap-3 border-b border-ink/25 py-6 md:grid-cols-[11rem_1fr] md:gap-10" aria-labelledby="ai-hours">
+          <h2 id="ai-hours" class="t-label text-band">Hours</h2>
+          <div>
+            <p>{site.hours.headline}</p>
+            <ul class="mt-2 space-y-1">
+              {hours.lines.map((l) => <li>{l}</li>)}
+            </ul>
+          </div>
+        </section>
+
+        <section class="grid gap-3 border-b border-ink/25 py-6 md:grid-cols-[11rem_1fr] md:gap-10" aria-labelledby="ai-contact">
+          <h2 id="ai-contact" class="t-label text-band">Contact</h2>
+          <div>
+            <ul class="space-y-1">
+              {contact.email && <li>Email: <a class="underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+              <li>Book a 30-minute call: <a class="underline underline-offset-4" href={contact.booking}>{contact.booking}</a></li>
+              {contact.github && <li>GitHub: <a class="underline underline-offset-4" rel="me" href={contact.github}>{contact.github}</a></li>}
+              {contact.linkedin && <li>LinkedIn: <a class="underline underline-offset-4" rel="me" href={contact.linkedin}>{contact.linkedin}</a></li>}
+            </ul>
+            <p class="mt-3 max-w-[72ch] text-ink-soft">{site.ai.firstMessage}</p>
+          </div>
+        </section>
+
+        <section class="grid gap-3 py-6 md:grid-cols-[11rem_1fr] md:gap-10" aria-labelledby="ai-machine">
+          <h2 id="ai-machine" class="t-label text-band">Machine-readable</h2>
+          <ul class="space-y-2">
+            {
+              machine.map((m) => (
+                <li>
+                  <a class="font-bold underline underline-offset-4" href={m.href}>{m.label}</a>
+                  <span class="text-ink-soft"> · {m.what}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  </article>
+</Base>

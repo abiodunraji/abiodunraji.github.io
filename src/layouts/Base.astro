@@ -4,6 +4,7 @@ import "../styles/global.css";
 import fontLatin from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url";
 import cv from "../data/cv.json";
 import Band from "../components/Band.astro";
+import Diamond from "../components/Diamond.astro";
 import { pageGraph, type PageKind, type Crumb } from "../lib/schema";
 import { notes } from "../lib/notes";
 
@@ -33,11 +34,11 @@ const ogImage = new URL("/og.png", Astro.site).toString();
 const graph = pageGraph(Astro.site, { kind: pageKind, url: canonical, name: pageTitle, description: pageDesc, crumbs, mainEntity });
 
 const nav = [
-  { href: "/work", label: "Work", mobile: true },
-  { href: "/services", label: "Services", mobile: true },
-  { href: "/about", label: "About", mobile: "from388" },
-  ...(notes.length ? [{ href: "/notes", label: "Notes", mobile: false }] : []),
-  { href: "/contact", label: "Contact", mobile: true },
+  { href: "/work", label: "Work" },
+  { href: "/services", label: "Services" },
+  { href: "/about", label: "About" },
+  ...(notes.length ? [{ href: "/notes", label: "Notes" }] : []),
+  { href: "/contact", label: "Contact" },
 ];
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const section = "/" + (path.split("/")[1] ?? "");
@@ -88,7 +89,7 @@ const headerBg = tone === "ground" ? "bg-ground grain" : "bg-paper";
       <div class="wrap t-micro flex h-9 items-center justify-between gap-4 font-semibold">
         <nav aria-label="Reading mode" class="flex items-center gap-3">
           <span class="hidden text-paper/60 sm:inline">Reading as</span>
-          <span class="inline-flex rounded-[6px] border border-paper/30 p-0.5">
+          <span class="inline-flex whitespace-nowrap rounded-[6px] border border-paper/30 p-0.5">
             <a
               href="/"
               aria-current={mode === "person" ? "true" : undefined}
@@ -105,34 +106,57 @@ const headerBg = tone === "ground" ? "bg-ground grain" : "bg-paper";
             </a>
           </span>
         </nav>
-        <p class="tnum whitespace-nowrap text-paper/70"><span data-lagos-time>Lagos</span> · UTC+1</p>
+        <p class="tnum whitespace-nowrap text-paper/70"><span data-lagos-time>Lagos</span><span class="max-[359px]:hidden"> · UTC+1</span></p>
       </div>
     </div>
 
     <header class={`${headerBg} relative z-40`}>
       <nav class="wrap flex items-center justify-between py-5" aria-label="Main">
         <a href="/" class="hit t-wordmark whitespace-nowrap text-ink">{cv.brand}</a>
-        <div class="t-small flex items-center gap-4 font-semibold min-[388px]:gap-3 min-[430px]:gap-4 sm:gap-7">
+        <div class="t-small hidden items-center gap-7 font-semibold md:flex">
           {
             nav.map((item) => (
               <a
                 href={item.href}
-                aria-current={path === item.href || (item.href !== "/" && section === item.href) ? "page" : undefined}
-                class:list={[
-                  "hit text-ink underline-offset-[6px] decoration-2 hover:underline aria-[current=page]:underline",
-                  !item.mobile && "hidden sm:inline",
-                  item.mobile === "from388" && "hidden min-[388px]:inline",
-                ]}
+                aria-current={path === item.href || section === item.href ? "page" : undefined}
+                class="hit text-ink underline-offset-[6px] decoration-2 hover:underline aria-[current=page]:underline"
               >
                 {item.label}
               </a>
             ))
           }
-          {emailSet && (
-            <a href={`mailto:${cv.contact.email}`} class="btn btn-ink hidden !py-2.5 md:inline-flex">
-              Start a project
-            </a>
-          )}
+          {emailSet && <a href={`mailto:${cv.contact.email}`} class="btn btn-ink !py-2.5">Start a project</a>}
+        </div>
+        {/* Phones and small tablets: the main button stays in view, the pages sit behind Menu. Opens without a script. */}
+        <div class="flex items-center gap-2 md:hidden">
+          {emailSet && <a href={`mailto:${cv.contact.email}`} class="btn btn-ink menu-cta">Start a project</a>}
+          <details class="menu" data-menu>
+            <summary class="menu-button" aria-label="Menu">
+              <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path class="menu-open" d="M2 4.5h16M2 10h16M2 15.5h16"></path>
+                <path class="menu-close" d="M4 4l12 12M16 4L4 16"></path>
+              </svg>
+            </summary>
+            <div class="menu-panel on-ink">
+              <ul>
+                {
+                  nav.map((item) => (
+                    <li>
+                      <a href={item.href} aria-current={path === item.href || section === item.href ? "page" : undefined}>
+                        <Diamond size={16} class="menu-mark" />
+                        {item.label}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+              <p>
+                <a href="/cv.pdf">Download my CV</a>
+                {emailSet && <a href={`mailto:${cv.contact.email}`}>{cv.contact.email}</a>}
+              </p>
+              <Band color="#f2a27a" cell={4} />
+            </div>
+          </details>
         </div>
       </nav>
     </header>
@@ -176,6 +200,18 @@ const headerBg = tone === "ground" ? "bg-ground grain" : "bg-paper";
         // Shown once when the page loads. A clock that keeps changing on its own
         // breaks WCAG 2.2.2 (auto-updating information), so it does not tick.
         tick();
+      })();
+      (function () {
+        var menu = document.querySelector("[data-menu]");
+        if (!menu) return;
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+        });
+        document.addEventListener("click", function (e) {
+          if (menu.open && !menu.contains(e.target)) menu.open = false;
+        });
+        // Coming back with the browser's Back button must not show the menu still open.
+        window.addEventListener("pageshow", function () { menu.open = false; });
       })();
     </script>
   </body>

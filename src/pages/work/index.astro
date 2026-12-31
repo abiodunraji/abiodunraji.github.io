@@ -7,7 +7,7 @@ import site from "../../data/site.json";
 import { cases, unlisted } from "../../lib/work";
 ---
 
-<Base tone="ground" title={site.seo.workTitle} description={site.seo.workDescription} pageKind="CollectionPage" crumbs={[{ name: "Work", path: "/work" }]}>
+<Base tone="ground" title={site.seo.workTitle} description={site.seo.workDescription} pageKind="CollectionPage" crumbs={[{ name: "Work", path: "/work/" }]}>
   <section class="grain relative bg-ground text-ink">
     <div class="wrap relative pb-16 pt-4 lg:pb-24 lg:pt-8">
       <h1 class="t-display enter enter-1">{site.workTitle}</h1>
@@ -21,7 +21,7 @@ import { cases, unlisted } from "../../lib/work";
         {
           cases.map((c) => (
             <li>
-              <a href={`/work/${c.project.slug}`} class="group block">
+              <a href={`/work/${c.project.slug}/`} class="group block">
                 <Image
                   src={c.screens[0].src}
                   alt={c.screens[0].alt}

@@ -4,7 +4,7 @@ import site from "../data/site.json";
 import Arrow from "./Arrow.astro";
 
 const emailSet = !!cv.contact.email && !cv.contact.email.startsWith("TODO");
-const contactHref = emailSet ? `mailto:${cv.contact.email}` : "/contact";
+const contactHref = emailSet ? `mailto:${cv.contact.email}` : "/contact/";
 // On the services page the second button must not point back at the page it is on.
 const onServices = Astro.url.pathname.replace(/\/$/, "") === "/services";
 ---
@@ -16,7 +16,7 @@ const onServices = Astro.url.pathname.replace(/\/$/, "") === "/services";
     <div class="mt-8 flex flex-wrap items-center gap-3">
       <a href={contactHref} class="btn btn-ink">Email me <Arrow /></a>
       <a href={site.bookingUrl} class="btn btn-ghost">Book a call</a>
-      {onServices ? <a href="/work" class="btn btn-ghost">See the work</a> : <a href="/services" class="btn btn-ghost">See services</a>}
+      {onServices ? <a href="/work/" class="btn btn-ghost">See the work</a> : <a href="/services/" class="btn btn-ghost">See services</a>}
     </div>
     {emailSet && <p class="t-small mt-6 font-semibold">{cv.contact.email}</p>}
     <p class="t-small mt-2 font-medium text-ink-soft">

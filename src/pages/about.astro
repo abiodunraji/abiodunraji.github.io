@@ -13,7 +13,7 @@ const linkedinSet = !!cv.contact.linkedin && !cv.contact.linkedin.startsWith("TO
 const [lead, ...rest] = site.summary.split(/(?<=\.)\s+/);
 ---
 
-<Base tone="ground" title={site.seo.aboutTitle} description={site.seo.aboutDescription} pageKind="ProfilePage" crumbs={[{ name: "About", path: "/about" }]}>
+<Base tone="ground" title={site.seo.aboutTitle} description={site.seo.aboutDescription} pageKind="ProfilePage" crumbs={[{ name: "About", path: "/about/" }]}>
   <section class="stage stage-about grain relative overflow-x-clip bg-ground text-ink">
     <div class="stage-floor wrap">
       <h1 class="t-display enter enter-1 relative z-10">About</h1>

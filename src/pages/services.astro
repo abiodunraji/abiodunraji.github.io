@@ -10,7 +10,7 @@ import site from "../data/site.json";
 import { cases } from "../lib/work";
 
 const emailSet = !!cv.contact.email && !cv.contact.email.startsWith("TODO");
-const contactHref = emailSet ? `mailto:${cv.contact.email}` : "/contact";
+const contactHref = emailSet ? `mailto:${cv.contact.email}` : "/contact/";
 const offers = cv.studio?.offers ?? [];
 const proof = (title: string) => (site.offerProof as Record<string, { text: string; href: string }>)[title];
 ---
@@ -19,7 +19,7 @@ const proof = (title: string) => (site.offerProof as Record<string, { text: stri
   tone="ground"
   title={site.seo.servicesTitle}
   description={site.seo.servicesDescription}
-  crumbs={[{ name: "Services", path: "/services" }]}
+  crumbs={[{ name: "Services", path: "/services/" }]}
 >
   <!-- ============ THE PITCH ============ -->
   <section class="grain relative overflow-hidden bg-ground text-ink">
@@ -31,7 +31,7 @@ const proof = (title: string) => (site.offerProof as Record<string, { text: stri
       <p class="t-lead enter enter-3 mt-8 max-w-[52ch]">{site.services.lead ?? cv.studio?.pitch}</p>
       <div class="enter enter-3 mt-8 flex flex-wrap items-center gap-3">
         <a href={contactHref} class="btn btn-ink">{cv.studio?.ctaLabel ?? "Start a project"} <Arrow /></a>
-        <a href="/work" class="btn btn-ghost">See the work</a>
+        <a href="/work/" class="btn btn-ghost">See the work</a>
       </div>
     </div>
   </section>
@@ -90,7 +90,7 @@ const proof = (title: string) => (site.offerProof as Record<string, { text: stri
         {
           cases.map((c) => (
             <li class="border-t border-ink/25 first:border-t-2 first:border-ink">
-              <a href={`/work/${c.project.slug}`} class="group grid gap-1 py-6 sm:grid-cols-[12rem_1fr] sm:items-baseline sm:gap-8">
+              <a href={`/work/${c.project.slug}/`} class="group grid gap-1 py-6 sm:grid-cols-[12rem_1fr] sm:items-baseline sm:gap-8">
                 <span class="t-h4 decoration-2 underline-offset-[6px] group-hover:underline">{c.project.name}</span>
                 <span class="t-small text-ink-soft">{c.project.tagline}</span>
               </a>

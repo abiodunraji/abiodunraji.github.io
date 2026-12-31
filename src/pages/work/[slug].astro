@@ -24,7 +24,7 @@ const longWord = Math.max(...project.name.split(" ").map((w) => w.length)) > 8;
   tone="ground"
   title={`${project.name} case study`}
   description={`${project.name} case study. ${project.tagline} What was built, and how.`}
-  crumbs={[{ name: "Work", path: "/work" }, { name: project.name, path: `/work/${project.slug}` }]}
+  crumbs={[{ name: "Work", path: "/work/" }, { name: project.name, path: `/work/${project.slug}/` }]}
   mainEntity={caseEntity(Astro.site, project.slug)}
 >
   <!-- ============ THE CASE HEADER ============ -->
@@ -90,7 +90,7 @@ const longWord = Math.max(...project.name.split(" ").map((w) => w.length)) > 8;
 
   <!-- ============ NEXT CASE ============ -->
   <section class="bg-paper-deep">
-    <a href={`/work/${next.project.slug}`} class="group wrap section-tight block">
+    <a href={`/work/${next.project.slug}/`} class="group wrap section-tight block">
       <p class="t-label text-band">Next case</p>
       <p class="t-title mt-4 decoration-4 underline-offset-[10px] group-hover:underline">
         {next.project.name} <Arrow class="!h-[0.7em] !w-[0.7em]" stroke={2.6} />

@@ -9,7 +9,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://biodunraji.com',
   // Live until the Poster launch: people may still hold this address.
-  redirects: { '/cv-python': '/cv' },
+  redirects: { '/cv-python': '/cv/' },
   // /cv/ is a print page marked noindex, so it stays out of the sitemap.
   integrations: [sitemap({ filter: (page) => !/\/cv\/?$/.test(page) })],
   vite: {

@@ -29,7 +29,7 @@ const url = note ? new URL(`/notes/${note.slug}/`, Astro.site).toString() : "";
       tone="ground"
       title={note.title}
       description={note.description}
-      crumbs={[{ name: "Notes", path: "/notes" }, { name: note.title, path: `/notes/${note.slug}` }]}
+      crumbs={[{ name: "Notes", path: "/notes/" }, { name: note.title, path: `/notes/${note.slug}/` }]}
       mainEntity={articleEntity(Astro.site, { title: note.title, description: note.description, date: note.date, url })}
     >
       <section class="grain relative bg-ground text-ink">
@@ -56,12 +56,12 @@ const url = note ? new URL(`/notes/${note.slug}/`, Astro.site).toString() : "";
               {related && (
                 <>
                   <p class="t-label mt-8 text-band">{site.notes.related}</p>
-                  <a href={`/work/${related.project.slug}`} class="t-body mt-2 block border-t-2 border-ink pt-3 font-semibold underline-offset-4 hover:underline">
+                  <a href={`/work/${related.project.slug}/`} class="t-body mt-2 block border-t-2 border-ink pt-3 font-semibold underline-offset-4 hover:underline">
                     {related.project.name}: {related.project.tagline}
                   </a>
                 </>
               )}
-              <a href="/contact" class="btn btn-ink mt-8">{site.notes.cta} <Arrow /></a>
+              <a href="/contact/" class="btn btn-ink mt-8">{site.notes.cta} <Arrow /></a>
             </div>
           </aside>
         </div>
@@ -71,7 +71,7 @@ const url = note ? new URL(`/notes/${note.slug}/`, Astro.site).toString() : "";
         <section class="bg-paper-deep">
           <div class="wrap section-tight">
             <p class="t-label text-band">{site.notes.next}</p>
-            <a href={`/notes/${next.slug}`} class="t-h3 mt-4 block max-w-[24ch] underline-offset-[6px] hover:underline">{next.title}</a>
+            <a href={`/notes/${next.slug}/`} class="t-h3 mt-4 block max-w-[24ch] underline-offset-[6px] hover:underline">{next.title}</a>
           </div>
         </section>
       )}
@@ -83,7 +83,7 @@ const url = note ? new URL(`/notes/${note.slug}/`, Astro.site).toString() : "";
       title={site.seo.notesTitle}
       description={site.seo.notesDescription}
       pageKind="CollectionPage"
-      crumbs={[{ name: "Notes", path: "/notes" }]}
+      crumbs={[{ name: "Notes", path: "/notes/" }]}
     >
       <section class="grain relative bg-ground text-ink">
         <div class="wrap relative pb-16 pt-4 lg:pb-24 lg:pt-8">
@@ -97,7 +97,7 @@ const url = note ? new URL(`/notes/${note.slug}/`, Astro.site).toString() : "";
             {
               notes.map((n) => (
                 <li class="border-b border-ink/25">
-                  <a href={`/notes/${n.slug}`} class="group grid gap-2 py-6 md:grid-cols-12 md:items-baseline md:gap-8 lg:py-8">
+                  <a href={`/notes/${n.slug}/`} class="group grid gap-2 py-6 md:grid-cols-12 md:items-baseline md:gap-8 lg:py-8">
                     <p class="t-label tnum text-band md:col-span-3">
                       {fmtDate(n.date)} · {n.minutes} min
                       {n.draft && <span class="ml-2 rounded-[6px] bg-ink px-2 py-0.5 text-paper">Draft</span>}

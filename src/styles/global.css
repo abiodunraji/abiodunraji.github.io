@@ -241,6 +241,29 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .btn:active { transform: translateY(1px); }
 }
 
+/* ---------- the phone menu ---------- */
+.menu-cta { padding: 0 1.125rem; height: 2.75rem; }
+@media (max-width: 22.4375rem) { .menu-cta { padding-inline: 0.75rem; font-size: 0.875rem; } }
+.menu-button {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; cursor: pointer; list-style: none;
+  color: var(--color-ink); border: 2px solid var(--color-ink); border-radius: 999px;
+}
+.menu-button::-webkit-details-marker { display: none; }
+.menu-button:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+.menu[open] .menu-button { background: var(--color-ink); color: var(--color-paper); }
+.menu-close, .menu[open] .menu-open { display: none; }
+.menu[open] .menu-close { display: inline; }
+.menu-panel { position: absolute; inset: 100% 0 auto; background: var(--color-ink); color: var(--color-paper); max-height: calc(100svh - 7.5rem); overflow-y: auto; }
+.menu-panel ul { padding: 0.75rem 1.25rem 0; }
+.menu-panel li + li { border-top: 1px solid rgb(255 246 236 / 0.2); }
+.menu-panel li a { display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 0; font-size: 2.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.menu-mark { display: none; color: var(--color-ground); }
+.menu-panel [aria-current] .menu-mark { display: block; }
+.menu-panel p { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 0.5rem 1.25rem 1.25rem; font-size: 1rem; font-weight: 600; }
+.menu-panel p a { padding: 0.75rem 0; text-decoration: underline; text-underline-offset: 5px; }
+@media (min-width: 40rem) { .menu-panel :is(ul, p) { padding-inline: 2rem; } }
+@media (prefers-reduced-motion: no-preference) { .menu[open] .menu-panel { animation: menu-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1); } @keyframes menu-in { from { opacity: 0; transform: translateY(-0.5rem); } } }
+
 /* ---------- the entrance: once, short, CSS only, visible at rest ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes rise { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }

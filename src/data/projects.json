@@ -24,7 +24,7 @@
       "First version: a React Native (Expo) mobile client, not released to the stores.",
       "WhatsApp login (Meta Cloud API): a member proves their phone by sending a one-time code; webhooks are signature-checked.",
       "Money rules in PostgreSQL: a host fee owed when a member collects, cash recorded by that turn's collector, and dispute evidence only the people involved can open.",
-      "Built test-first: the failing test lands before each change; 200 end-to-end Playwright tests run on every PR."
+      "Built test-first: the failing test lands before each change; 200 end-to-end Playwright tests use the app the way members do."
     ],
     "cvShow": [0, 7, 5],
     "proof": { "0": "7 members · 0 defaults", "3": "25 alerts closed", "7": "200 end-to-end tests" },
